@@ -1,13 +1,56 @@
 #include "regs.h"
 
-#include <ctype.h>
+#ifdef __vita__
+#include <psp2/io/fcntl.h>
+
+extern void *sce_paf_malloc(size_t size);
+extern void *sce_paf_realloc(void *ptr, size_t new_size);
+extern void sce_paf_free(void *ptr);
+extern size_t sce_paf_strlen(const char *str);
+extern void *sce_paf_memcpy(void *destination, const void *source, size_t num);
+extern void *sce_paf_memset(void *ptr, int value, size_t num);
+extern void *sce_paf_memchr(const void *ptr, int value, size_t num);
+extern int sce_paf_strcmp(const char *str1, const char *str2);
+extern char *sce_paf_strchr(const char *str, int character);
+extern long sce_paf_strtol(const char *str, char **str_end, int base);
+extern int sce_paf_snprintf(char *s, size_t n, const char *format, ...);
+extern void sce_paf_qsort(void *ptr, size_t count, size_t size, int (*comp)(const void *, const void *));
+
+#define REG_MALLOC   sce_paf_malloc
+#define REG_REALLOC  sce_paf_realloc
+#define REG_FREE     sce_paf_free
+#define REG_STRLEN   sce_paf_strlen
+#define REG_MEMCPY   sce_paf_memcpy
+#define REG_MEMSET   sce_paf_memset
+#define REG_MEMCHR   sce_paf_memchr
+#define REG_STRCMP   sce_paf_strcmp
+#define REG_STRCHR   sce_paf_strchr
+#define REG_STRTOL   sce_paf_strtol
+#define REG_SNPRINTF sce_paf_snprintf
+#define REG_QSORT    sce_paf_qsort
+#else
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef __vita__
-#include <psp2/io/fcntl.h>
+#define REG_MALLOC   malloc
+#define REG_REALLOC  realloc
+#define REG_FREE     free
+#define REG_STRLEN   strlen
+#define REG_MEMCPY   memcpy
+#define REG_MEMSET   memset
+#define REG_MEMCHR   memchr
+#define REG_STRCMP   strcmp
+#define REG_STRCHR   strchr
+#define REG_STRTOL   strtol
+#define REG_SNPRINTF snprintf
+#define REG_QSORT    qsort
 #endif
+
+static int isAsciiDigit(char c)
+{
+	return c >= '0' && c <= '9';
+}
 
 #define REGISTRY_DB_MAX_SIZE  (4 * 1024 * 1024)
 #define REGISTRY_MAX_ID       65536
@@ -31,11 +74,11 @@ typedef struct RegistryKeyList
 
 static char *regStrdup(const char *s)
 {
-	size_t len = strlen(s);
-	char *copy = (char *)malloc(len + 1);
+	size_t len = REG_STRLEN(s);
+	char *copy = (char *)REG_MALLOC(len + 1);
 	if (!copy)
 		return NULL;
-	memcpy(copy, s, len + 1);
+	REG_MEMCPY(copy, s, len + 1);
 	return copy;
 }
 
@@ -45,21 +88,21 @@ static void freeRegistryKeyList(RegistryKeyList *list)
 		return;
 	for (int i = 0; i < list->count; i++)
 	{
-		free(list->items[i].keyPath);
-		free(list->items[i].keyName);
+		REG_FREE(list->items[i].keyPath);
+		REG_FREE(list->items[i].keyName);
 	}
-	free(list->items);
+	REG_FREE(list->items);
 	list->items = NULL;
 	list->count = 0;
 	list->capacity = 0;
 }
 
-static int appendRegistryKey(RegistryKeyList *list, const char *path, const char *name, int type, int size)
+static int appendRegistryKey(RegistryKeyList *list, const char *path, const char *name, int type, int size, uint8_t perm)
 {
 	if (list->count >= list->capacity)
 	{
 		int newCap = (list->capacity == 0) ? 256 : list->capacity * 2;
-		RegistryKey *newItems = (RegistryKey *)realloc(list->items, sizeof(RegistryKey) * (size_t)newCap);
+		RegistryKey *newItems = (RegistryKey *)REG_REALLOC(list->items, sizeof(RegistryKey) * (size_t)newCap);
 		if (!newItems)
 			return -1;
 		list->items = newItems;
@@ -70,8 +113,8 @@ static int appendRegistryKey(RegistryKeyList *list, const char *path, const char
 	char *nameCopy = regStrdup(name);
 	if (!pathCopy || !nameCopy)
 	{
-		free(pathCopy);
-		free(nameCopy);
+		REG_FREE(pathCopy);
+		REG_FREE(nameCopy);
 		return -1;
 	}
 
@@ -79,6 +122,7 @@ static int appendRegistryKey(RegistryKeyList *list, const char *path, const char
 	list->items[list->count].keyName = nameCopy;
 	list->items[list->count].keyType = type;
 	list->items[list->count].keySize = size;
+	list->items[list->count].keyPerm = perm;
 	list->count++;
 	return 0;
 }
@@ -89,7 +133,7 @@ static int parseNumberRange(const char *seg, int *loOut, int *hiOut, int *widthO
 	int lo = 0, hi = 0;
 	int d1 = 0, d2 = 0;
 
-	while (isdigit((unsigned char)*p))
+	while (isAsciiDigit(*p))
 	{
 		lo = lo * 10 + (*p - '0');
 		p++;
@@ -101,7 +145,7 @@ static int parseNumberRange(const char *seg, int *loOut, int *hiOut, int *widthO
 		return 0;
 	p++;
 
-	while (isdigit((unsigned char)*p))
+	while (isAsciiDigit(*p))
 	{
 		hi = hi * 10 + (*p - '0');
 		p++;
@@ -128,12 +172,13 @@ static int expandAndAddKeys(RegistryKeyList *list,
                             size_t pathLen,
                             const char *keyName,
                             int keyType,
-                            int keySize)
+                            int keySize,
+                            uint8_t keyPerm)
 {
 	if (idx == catCount)
 	{
 		pathBuf[pathLen] = '\0';
-		return appendRegistryKey(list, pathBuf, keyName, keyType, keySize);
+		return appendRegistryKey(list, pathBuf, keyName, keyType, keySize, keyPerm);
 	}
 
 	const char *seg = catSegments[idx];
@@ -144,40 +189,40 @@ static int expandAndAddKeys(RegistryKeyList *list,
 		char numSeg[16];
 		for (int n = lo; n <= hi; n++)
 		{
-			int segLen = snprintf(numSeg, sizeof(numSeg), "%0*d/", width, n);
+			int segLen = REG_SNPRINTF(numSeg, sizeof(numSeg), "%0*d/", width, n);
 			if (segLen <= 0 || pathLen + (size_t)segLen >= REGISTRY_MAX_PATH_LEN)
 				return -1;
-			memcpy(pathBuf + pathLen, numSeg, (size_t)segLen);
+			REG_MEMCPY(pathBuf + pathLen, numSeg, (size_t)segLen);
 			if (expandAndAddKeys(list, catSegments, catCount, idx + 1,
 			                     pathBuf, pathLen + (size_t)segLen,
-			                     keyName, keyType, keySize) < 0)
+			                     keyName, keyType, keySize, keyPerm) < 0)
 				return -1;
 		}
 		return 0;
 	}
 
-	size_t segLen = strlen(seg);
+	size_t segLen = REG_STRLEN(seg);
 	int needsSlash = (segLen == 0 || seg[segLen - 1] != '/');
 	if (pathLen + segLen + (size_t)needsSlash >= REGISTRY_MAX_PATH_LEN)
 		return -1;
 
-	memcpy(pathBuf + pathLen, seg, segLen);
+	REG_MEMCPY(pathBuf + pathLen, seg, segLen);
 	size_t newLen = pathLen + segLen;
 	if (needsSlash)
 		pathBuf[newLen++] = '/';
 
 	return expandAndAddKeys(list, catSegments, catCount, idx + 1,
-	                        pathBuf, newLen, keyName, keyType, keySize);
+	                        pathBuf, newLen, keyName, keyType, keySize, keyPerm);
 }
 
 static int compareRegistryKeys(const void *a, const void *b)
 {
 	const RegistryKey *ka = (const RegistryKey *)a;
 	const RegistryKey *kb = (const RegistryKey *)b;
-	int cmp = strcmp(ka->keyPath, kb->keyPath);
+	int cmp = REG_STRCMP(ka->keyPath, kb->keyPath);
 	if (cmp != 0)
 		return cmp;
-	return strcmp(ka->keyName, kb->keyName);
+	return REG_STRCMP(ka->keyName, kb->keyName);
 }
 
 void freeRegistryData(void)
@@ -186,10 +231,10 @@ void freeRegistryData(void)
 	{
 		for (int i = 0; i < regDataSize; i++)
 		{
-			free(regData[i].keyPath);
-			free(regData[i].keyName);
+			REG_FREE(regData[i].keyPath);
+			REG_FREE(regData[i].keyName);
 		}
-		free(regData);
+		REG_FREE(regData);
 		regData = NULL;
 	}
 	regDataSize = 0;
@@ -224,7 +269,7 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 		return -1;
 
 	size_t encSize = size - pos;
-	char *dec = (char *)malloc(encSize + 1);
+	char *dec = (char *)REG_MALLOC(encSize + 1);
 	if (!dec)
 		return -1;
 
@@ -244,7 +289,7 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 	while (cursor < end)
 	{
 		char *line = cursor;
-		char *nl = (char *)memchr(cursor, '\n', (size_t)(end - cursor));
+		char *nl = (char *)REG_MEMCHR(cursor, '\n', (size_t)(end - cursor));
 		if (nl)
 		{
 			*nl = '\0';
@@ -256,7 +301,7 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 		}
 
 		/* Strip trailing CR and whitespace */
-		size_t len = strlen(line);
+		size_t len = REG_STRLEN(line);
 		while (len > 0 && (line[len - 1] == '\r' || line[len - 1] == ' ' || line[len - 1] == '\t'))
 			line[--len] = '\0';
 
@@ -265,9 +310,9 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 
 		if (line[0] == '[')
 		{
-			if (strcmp(line, "[BASE") == 0 || strcmp(line, "[BASE]") == 0)
+			if (REG_STRCMP(line, "[BASE") == 0 || REG_STRCMP(line, "[BASE]") == 0)
 				section = SECTION_BASE;
-			else if (strcmp(line, "[REG-BAS") == 0 || strcmp(line, "[REG-BAS]") == 0)
+			else if (REG_STRCMP(line, "[REG-BAS") == 0 || REG_STRCMP(line, "[REG-BAS]") == 0)
 				section = SECTION_REG_BAS;
 			else
 				section = SECTION_OTHER;
@@ -276,13 +321,13 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 
 		if (section == SECTION_BASE)
 		{
-			char *eq = strchr(line, '=');
+			char *eq = REG_STRCHR(line, '=');
 			if (!eq)
 				continue;
 			*eq = '\0';
 
 			char *endptr = NULL;
-			long id = strtol(line, &endptr, 10);
+			long id = REG_STRTOL(line, &endptr, 10);
 			if (endptr == line || *endptr != '\0' || id <= 0 || id >= REGISTRY_MAX_ID)
 				continue;
 
@@ -291,13 +336,13 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 				int newCap = (baseCap == 0) ? 1024 : baseCap;
 				while (newCap <= (int)id)
 					newCap *= 2;
-				char **newBase = (char **)realloc(baseNames, sizeof(char *) * (size_t)newCap);
+				char **newBase = (char **)REG_REALLOC(baseNames, sizeof(char *) * (size_t)newCap);
 				if (!newBase)
 				{
 					ret = -1;
 					goto cleanup;
 				}
-				memset(newBase + baseCap, 0, sizeof(char *) * (size_t)(newCap - baseCap));
+				REG_MEMSET(newBase + baseCap, 0, sizeof(char *) * (size_t)(newCap - baseCap));
 				baseNames = newBase;
 				baseCap = newCap;
 			}
@@ -305,7 +350,7 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 		}
 		else if (section == SECTION_REG_BAS)
 		{
-			char *eq = strchr(line, '=');
+			char *eq = REG_STRCHR(line, '=');
 			if (!eq)
 				continue;
 			*eq = '\0';
@@ -320,13 +365,13 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 			while (*p == '/')
 			{
 				p++;
-				if (depth >= REGISTRY_MAX_DEPTH || !isdigit((unsigned char)*p))
+				if (depth >= REGISTRY_MAX_DEPTH || !isAsciiDigit(*p))
 				{
 					validPath = 0;
 					break;
 				}
 				char *endptr = NULL;
-				long id = strtol(p, &endptr, 10);
+				long id = REG_STRTOL(p, &endptr, 10);
 				if (endptr == p || id <= 0 || id >= baseCap || !baseNames[id])
 				{
 					validPath = 0;
@@ -340,14 +385,29 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 
 			const char *val = eq + 1;
 			char *endptr = NULL;
-			long keyType = strtol(val, &endptr, 10);
+			long keyType = REG_STRTOL(val, &endptr, 10);
 			if (endptr == val || *endptr != ':' || keyType < 0 || keyType > 2)
 				continue;
 
 			val = endptr + 1;
-			long keySize = strtol(val, &endptr, 10);
+			long keySize = REG_STRTOL(val, &endptr, 10);
 			if (endptr == val || (*endptr != ':' && *endptr != '\0') || keySize < 0)
 				continue;
+
+			/* Field 4 (after type:size:f2:attr:) is the unit/QAF permission bitmask */
+			uint8_t keyPerm = 0;
+			const char *fp = endptr;
+			for (int fieldIdx = 2; fieldIdx <= 4 && fp && *fp == ':'; fieldIdx++)
+			{
+				fp++;
+				char *fend = NULL;
+				long fval = REG_STRTOL(fp, &fend, 10);
+				if (fend == fp)
+					break;
+				if (fieldIdx == 4 && fval >= 0 && fval <= 0xFF)
+					keyPerm = (uint8_t)fval;
+				fp = fend;
+			}
 
 			const char *catSegments[REGISTRY_MAX_DEPTH];
 			int catCount = depth - 1;
@@ -358,7 +418,7 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 			char pathBuf[REGISTRY_MAX_PATH_LEN];
 			pathBuf[0] = '/';
 			if (expandAndAddKeys(&keys, catSegments, catCount, 0,
-			                     pathBuf, 1, keyName, (int)keyType, (int)keySize) < 0)
+			                     pathBuf, 1, keyName, (int)keyType, (int)keySize, keyPerm) < 0)
 			{
 				ret = -1;
 				goto cleanup;
@@ -372,7 +432,7 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 		goto cleanup;
 	}
 
-	qsort(keys.items, (size_t)keys.count, sizeof(RegistryKey), compareRegistryKeys);
+	REG_QSORT(keys.items, (size_t)keys.count, sizeof(RegistryKey), compareRegistryKeys);
 
 	regData = keys.items;
 	regDataSize = keys.count;
@@ -382,8 +442,8 @@ int parseRegistryDb(const uint8_t *data, size_t size)
 
 cleanup:
 	freeRegistryKeyList(&keys);
-	free(baseNames);
-	free(dec);
+	REG_FREE(baseNames);
+	REG_FREE(dec);
 	return ret;
 }
 
@@ -418,7 +478,7 @@ int loadRegistryDataFromFile(const char *path)
 		sceIoLseek(fd, 0, SCE_SEEK_SET);
 	}
 
-	uint8_t *buf = (uint8_t *)malloc(capacity);
+	uint8_t *buf = (uint8_t *)REG_MALLOC(capacity);
 	if (!buf)
 	{
 		sceIoClose(fd);
@@ -432,17 +492,17 @@ int loadRegistryDataFromFile(const char *path)
 		{
 			if (capacity >= REGISTRY_DB_MAX_SIZE)
 			{
-				free(buf);
+				REG_FREE(buf);
 				sceIoClose(fd);
 				return -1;
 			}
 			size_t newCap = capacity * 2;
 			if (newCap > REGISTRY_DB_MAX_SIZE)
 				newCap = REGISTRY_DB_MAX_SIZE;
-			uint8_t *newBuf = (uint8_t *)realloc(buf, newCap);
+			uint8_t *newBuf = (uint8_t *)REG_REALLOC(buf, newCap);
 			if (!newBuf)
 			{
-				free(buf);
+				REG_FREE(buf);
 				sceIoClose(fd);
 				return -1;
 			}
@@ -453,7 +513,7 @@ int loadRegistryDataFromFile(const char *path)
 		SceSSize n = sceIoRead(fd, buf + totalRead, capacity - totalRead);
 		if (n < 0)
 		{
-			free(buf);
+			REG_FREE(buf);
 			sceIoClose(fd);
 			return (int)n;
 		}
@@ -465,7 +525,7 @@ int loadRegistryDataFromFile(const char *path)
 	sceIoClose(fd);
 
 	int ret = parseRegistryDb(buf, totalRead);
-	free(buf);
+	REG_FREE(buf);
 	return ret;
 }
 

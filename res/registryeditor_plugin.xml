@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resource version="0.1" type="normal" id="registryeditor_plugin">
+
+  <pagetable>
+    <page id="page_main">
+      <plane style="style_plane_bg" id="plane_bg">
+        <layout_hint size="960, 544" />
+      </plane>
+      <plane style="_common_style_plane_transparent" id="plane_top">
+        <layout_hint align="0, 2" size="960, 64" pos="0, 240" />
+        <text style="style_text_top" auto_scroll="1" id="text_top">
+          <layout_hint size="880, 0" align="0, 0" adjust="0, 2" pos="0, 0" />
+        </text>
+        <plane texture="_common_texture_ruled_line" id="plane_top_sep">
+          <layout_hint size="960, 2" pos="0, 0" anchor="0, 1" />
+        </plane>
+      </plane>
+      <plane style="_common_style_plane_transparent" id="plane_list_root">
+        <layout_hint size="960, 544" />
+      </plane>
+      <corner_button style="_common_style_corner_bottom_left" id="button_back" />
+    </page>
+
+    <page id="page_edit">
+      <plane style="style_plane_dim" id="plane_edit_dim">
+        <layout_hint size="960, 544" />
+      </plane>
+      <plane style="style_plane_card" id="plane_edit_card">
+        <layout_hint size="800, 336" pos="0, -16" />
+        <plane texture="_common_texture_dialog_frame" id="plane_edit_frame">
+          <layout_hint adjust="1, 1" />
+        </plane>
+        <text style="style_text_edit_title" auto_scroll="1" id="text_edit_title">
+          <layout_hint size="740, 0" anchor="0, 2" align="0, 2" adjust="0, 2" pos="0, -22" />
+        </text>
+        <text style="style_text_edit_info" id="text_edit_info">
+          <layout_hint size="740, 0" anchor="0, 2" align="0, 2" adjust="0, 2" pos="0, -64" />
+        </text>
+        <text_box auto_scroll="1" ime_type="0" edit_mode="1" paste_mode="1" edit_auto_transition_mode="0" style="style_text_box_edit" id="text_box_value">
+          <layout_hint size="740, 56" anchor="0, 2" align="0, 2" pos="0, -104" />
+          <focus_hint focus_shape="0" down_id="button_edit_save" />
+        </text_box>
+        <text style="style_text_edit_error" id="text_edit_error">
+          <layout_hint size="740, 0" anchor="0, 2" align="0, 2" adjust="0, 2" pos="0, -172" />
+        </text>
+        <button style="style_button_action" id="button_edit_cancel">
+          <layout_hint size="220, 56" anchor="0, 1" align="0, 1" pos="-135, 24" />
+          <focus_hint focus_shape="3" up_id="text_box_value" right_id="button_edit_save" />
+        </button>
+        <button style="style_button_action" id="button_edit_save">
+          <layout_hint size="220, 56" anchor="0, 1" align="0, 1" pos="135, 24" />
+          <focus_hint focus_shape="3" up_id="text_box_value" left_id="button_edit_cancel" />
+        </button>
+      </plane>
+    </page>
+  </pagetable>
+
+  <templatetable>
+    <template fast_open="1" id="template_list_view">
+      <list_view style="style_list_view" id="list_view">
+        <layout_hint align="0, 1" size="960, 448" pos="0, -272" />
+      </list_view>
+    </template>
+
+    <template fast_open="1" id="template_list_item_dir">
+      <list_item style="style_list_item" id="list_item_dir">
+        <layout_hint size="960, 72" />
+        <button sound="_common_sound_button_enter" style="style_button_list" id="button_item">
+          <focus_hint focus_shape="3" />
+          <layout_hint size="840, 70" />
+          <text style="style_text_dir_name" id="text_item_name">
+            <layout_hint anchor="1, 0" align="1, 0" size="680, 0" adjust="0, 2" pos="24, 0" />
+          </text>
+          <text style="style_text_dir_meta" id="text_item_meta">
+            <layout_hint anchor="2, 0" align="2, 0" size="110, 0" adjust="0, 2" pos="-24, 0" />
+          </text>
+        </button>
+      </list_item>
+    </template>
+
+    <template fast_open="1" id="template_list_item_key">
+      <list_item style="style_list_item" id="list_item_key">
+        <layout_hint size="960, 72" />
+        <button sound="_common_sound_button_enter" style="style_button_list" id="button_item">
+          <focus_hint focus_shape="3" />
+          <layout_hint size="840, 70" />
+          <text style="style_text_key_name" id="text_item_name">
+            <layout_hint anchor="1, 0" align="1, 0" size="390, 0" adjust="0, 2" pos="24, 0" />
+          </text>
+          <text style="style_text_key_value" id="text_item_value">
+            <layout_hint anchor="2, 0" align="2, 0" size="390, 0" adjust="0, 2" pos="-24, 0" />
+          </text>
+        </button>
+      </list_item>
+    </template>
+  </templatetable>
+
+  <styletable>
+    <style_plane color="0.08, 0.10, 0.14, 1" planeobj="plane_obj1" id="style_plane_bg">
+      <planeobj id="plane_obj1" />
+    </style_plane>
+
+    <style_plane color="0, 0, 0, 0.72" planeobj="plane_obj1" id="style_plane_dim">
+      <planeobj id="plane_obj1" />
+    </style_plane>
+
+    <style_plane color="0.12, 0.15, 0.20, 0.98" planeobj="plane_obj1" id="style_plane_card">
+      <planeobj id="plane_obj1" />
+    </style_plane>
+
+    <style_text textobj="text_obj1" id="style_text_top">
+      <textobj font_size="28" bold="1" align_y="1" align_x="1" ellipsis="1" id="text_obj1" />
+    </style_text>
+
+    <style_list_view color="0, 0, 0, 0" id="style_list_view" sbar_v_margin="6, 80, 9" />
+
+    <style_list_item color="1, 1, 1, 0" id="style_list_item" />
+
+    <style_button sound="_common_sound_button_enter" bg_obj="plane_obj1" glow_obj="plane_obj2" id="style_button_list">
+      <planeobj texture0="_common_texture_list_70px" id="plane_obj1" />
+      <planeobj texture0="_common_texture_list_glow_70px" blend="2" id="plane_obj2" />
+    </style_button>
+
+    <style_text textobj="text_obj1" id="style_text_dir_name">
+      <textobj font_size="26" bold="1" font_color="0.45, 0.85, 1, 1" align_y="1" align_x="0" ellipsis="1" id="text_obj1" />
+    </style_text>
+
+    <style_text textobj="text_obj1" id="style_text_dir_meta">
+      <textobj font_size="22" font_color="0.65, 0.75, 0.85, 1" align_y="1" align_x="2" ellipsis="1" id="text_obj1" />
+    </style_text>
+
+    <style_text textobj="text_obj1" id="style_text_key_name">
+      <textobj font_size="24" bold="1" font_color="1, 1, 1, 1" align_y="1" align_x="0" ellipsis="1" id="text_obj1" />
+    </style_text>
+
+    <style_text textobj="text_obj1" id="style_text_key_value">
+      <textobj font_size="22" font_color="0.80, 0.86, 0.94, 1" align_y="1" align_x="2" ellipsis="1" id="text_obj1" />
+    </style_text>
+
+    <style_text textobj="text_obj1" id="style_text_edit_title">
+      <textobj font_size="26" bold="1" font_color="1, 1, 1, 1" align_y="1" align_x="0" ellipsis="1" id="text_obj1" />
+    </style_text>
+
+    <style_text textobj="text_obj1" id="style_text_edit_info">
+      <textobj font_size="20" font_color="0.72, 0.78, 0.86, 1" align_y="1" align_x="0" ellipsis="1" id="text_obj1" />
+    </style_text>
+
+    <style_text textobj="text_obj1" id="style_text_edit_error">
+      <textobj font_size="20" bold="1" font_color="1, 0.38, 0.38, 1" align_y="1" align_x="0" ellipsis="1" id="text_obj1" />
+    </style_text>
+
+    <style_text_box sound="_common_sound_text_box" glowobj="plane_obj1" planeobj="plane_obj2" top_margin="8" bottom_margin="8" right_margin="14" left_margin="14" textobj="text_obj1" id="style_text_box_edit">
+      <textobj font_color="1, 1, 1, 1" word_wrap="0" font_size="24" align_y="1" align_x="0" ellipsis="1" id="text_obj1" />
+      <planeobj texture0="_common_texture_text_box" id="plane_obj2" />
+      <planeobj texture0="_common_texture_checkbox_textbox_glow" blend="2" id="plane_obj1" />
+    </style_text_box>
+
+    <style_button sound="_common_sound_button_enter" label_obj="text_obj1" bg_obj="plane_obj1" glow_obj="plane_obj2" id="style_button_action">
+      <planeobj texture0="_common_texture_button" id="plane_obj1" />
+      <planeobj texture0="_common_texture_button_glow" blend="2" id="plane_obj2" />
+      <textobj font_size="26" bold="1" align_y="1" align_x="1" id="text_obj1" />
+    </style_button>
+  </styletable>
+
+  <stringtable>
+  </stringtable>
+
+  <texturetable>
+  </texturetable>
+
+  <filetable>
+  </filetable>
+
+</resource>

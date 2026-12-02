@@ -1,6 +1,10 @@
 # RegistryEditorMOD
 
-Simple app that allows you to read and edit all registry settings in an organized manner.
-UI heavily based on The FloW's VitaShell.
+Simple PS Vita system app (`ScePaf`) that allows you to browse and edit registry settings in an organized manner.
 
-This MOD improves browsing by remembering your last position in the registry tree, and it adds an icon to the livearea.
+Features:
+- Native PlayStation Vita PAF sysapp UI with Settings-style page transitions and modal value editor
+- Extracts registry keys and per-model/QAF permission requirements at runtime from `os0:kd/registry.db0`
+- Supports integer, string, and binary registry values
+- Pure VitaSDK + CMake build
+

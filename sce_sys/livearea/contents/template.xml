@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<livearea style="a1" format-ver="01.00" content-rev="3">
+  <livearea-background>
+    <image>bg0.png</image>
+  </livearea-background>
+  <gate>
+    <startup-image>startup.png</startup-image>
+  </gate>
+  <frame id="frame1">
+    <liveitem>
+      <image>frame1.png</image>
+    </liveitem>
+  </frame>
+  <frame id="frame2">
+    <liveitem>
+      <image>frame2.png</image>
+    </liveitem>
+  </frame>
+  <frame id="frame3">
+    <liveitem>
+      <image>frame3.png</image>
+    </liveitem>
+  </frame>
+</livearea>

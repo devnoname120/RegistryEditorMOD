@@ -18,11 +18,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install VitaSDK PAF component and psp2cxml-tool
+        run: |
+          set -e
+          mkdir -p /tmp/paf-tools && cd /tmp/paf-tools
+
+          git clone https://github.com/Princess-of-Sleeping/vitasdk-paf-component.git
+          cd vitasdk-paf-component
+          git checkout 9a68b07aa2d7247a756765bf154f292cda20aed3
+          bash install.sh
+          cd ..
+
+          git clone https://github.com/Princess-of-Sleeping/psp2cxml-tool.git
+          cd psp2cxml-tool
+          git checkout d971a9a9892c122b4edef15d335326b2a551fec4
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target psp2cxml-tool -j"$(nproc)"
+          cp build/psp2cxml-tool "$VITASDK/bin/psp2cxml-tool"
+
       - name: Configure
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
 
       - name: Build VPK
-        run: cmake --build build -j
+        run: cmake --build build -j"$(nproc)"
 
       - name: Upload VPK artifact
         uses: actions/upload-artifact@v4
