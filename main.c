@@ -11,8 +11,9 @@
 #include "ime_dialog.h"
 
 // Store positions so that the right item is selected when the user presses the back button
-int topList[10] = {0};
-int curPosList[10] = {0};
+#define MAX_POS_DEPTH 16
+int topList[MAX_POS_DEPTH] = {0};
+int curPosList[MAX_POS_DEPTH] = {0};
 int posInd = 0;
 
 
@@ -169,7 +170,7 @@ void printRegistryDirectoryTree(RegistryDirectory *dir, int depth)
 	if(!dir)
 		return;
 
-	for(j = 0; j < depth; i++)
+	for(j = 0; j < depth; j++)
 		printf("    ");
 
 	if(dir->parent)
@@ -204,22 +205,26 @@ void drawScrollBar(int pos, int n)
 	}
 }
 
-char int2hex[] = "0123456789ABCDEF";
+const char int2hex[] = "0123456789ABCDEF";
 
-// buf2 needs to be at least 3x sizeof(buf)
-void convert2hex(char *buf, char *buf2, int len)
+// buf2 needs to be at least 3*len + 1 bytes
+void convert2hex(const char *buf, char *buf2, int len)
 {
 	int i;
 	for (i = 0; i < len; i++)
 	{
-		buf2[3*i+0] = int2hex[buf[i] >> 4];
-		buf2[3*i+1] = int2hex[buf[i] & 0xf];
+		unsigned char b = (unsigned char)buf[i];
+		buf2[3*i+0] = int2hex[b >> 4];
+		buf2[3*i+1] = int2hex[b & 0xf];
 		buf2[3*i+2] = ' ';
 	}
-	buf2[3*i+0] = 0;
+	if (len > 0)
+		buf2[3*len - 1] = 0;
+	else
+		buf2[0] = 0;
 }
 
-int convert2bin(char *buf, char *buf2, int len)
+int convert2bin(char *buf, int maxOutLen, const char *buf2, int len)
 {
 	int cnt = 0;
 	int i;
@@ -254,7 +259,9 @@ int convert2bin(char *buf, char *buf2, int len)
 
 		if (cnt % 2 == 0)
 		{
-			buf[cnt/2-1] = tmp;
+			if (cnt / 2 > maxOutLen)
+				return -1;
+			buf[cnt/2-1] = (char)tmp;
 			tmp = 0;
 		}
 	}
@@ -263,18 +270,6 @@ int convert2bin(char *buf, char *buf2, int len)
 		return -1;
 
 	return cnt/2;
-}
-
-int regMgrGetKeyInt(char *path, char *keyName)
-{
-	int val = -1, ret = 0;
-
-	ret = sceRegMgrGetKeyInt(path, keyName, &val);
-
-	if(ret < 0)
-		return ret;
-	else
-		return val;
 }
 
 /*
@@ -295,8 +290,8 @@ int main()
 	int curSize = 0, ret = 0, imeStatus = 0, keyIndex = 0;
 	int holdButtons = 0, pressedButtons = 0;
 	int writeRet = 0;
-	char buf[2048];
-	char buf2[2048*3];
+	char buf[2049];
+	char buf2[2048*3 + 1];
 	vita2d_pgf *pgf;
 	RegistryDirectory root =
 	{
@@ -339,22 +334,30 @@ int main()
 			if(key->keyType == KEY_TYPE_INT)
 				writeRet = sceRegMgrSetKeyInt(writeDir->name, key->keyName, atoi(output));
 			else if(key->keyType == KEY_TYPE_STR)
-				if (strlen(output)+1 <= key->keySize)
+			{
+				size_t outLen = strlen(output) + 1;
+				if ((int)outLen <= key->keySize)
 				{
-					writeRet = sceRegMgrSetKeyStr(writeDir->name, key->keyName, output, strlen(output)+1);
+					writeRet = sceRegMgrSetKeyStr(writeDir->name, key->keyName, output, (int)outLen);
 				} else {
 					writeRet = -1;
 				}
+			}
 			else if(key->keyType == KEY_TYPE_BIN)
 			{
-				int ret = convert2bin(buf, output, strlen(output));
-				if (ret > 0 && ret <= key->keySize) {
-					writeRet = sceRegMgrSetKeyBin(writeDir->name, key->keyName, buf, ret);
+				int binLen = convert2bin(buf, sizeof(buf), output, (int)strlen(output));
+				if (binLen > 0 && binLen <= key->keySize) {
+					writeRet = sceRegMgrSetKeyBin(writeDir->name, key->keyName, buf, binLen);
 				} else {
 					writeRet = -1;
 				}
 			}
 
+			writeDir = NULL;
+			keyIndex = 0;
+		}
+		else if(imeStatus == IME_DIALOG_RESULT_CANCELED)
+		{
 			writeDir = NULL;
 			keyIndex = 0;
 		}
@@ -409,12 +412,18 @@ int main()
 
 			if(key->keyType == KEY_TYPE_INT)
 			{
-				ret = regMgrGetKeyInt(curDir->name, key->keyName);
+				int val = 0;
+				ret = sceRegMgrGetKeyInt(curDir->name, key->keyName, &val);
 
-				if(ret == 0x800D000E)
-					vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, "Not supported on this device");
+				if(ret < 0)
+				{
+					if((uint32_t)ret == 0x800D000EU)
+						vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, "Not supported on this device");
+					else
+						vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, "Error %08X", ret);
+				}
 				else
-					vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, (ret < 0) ? "Error %08X" : "%d", ret);
+					vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, "%d", val);
 			}
 			else if(key->keyType == KEY_TYPE_STR)
 			{
@@ -424,7 +433,7 @@ int main()
 
 				if(ret < 0)
 				{
-					if(ret == 0x800D000E)
+					if((uint32_t)ret == 0x800D000EU)
 						vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, "Not supported on this device");
 					else
 						vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, "Error %08X", ret);
@@ -434,13 +443,13 @@ int main()
 			}
 			else if(key->keyType == KEY_TYPE_BIN)
 			{
-				int readSize = MIN(key->keySize, (int)sizeof(buf));
+				int readSize = MIN(key->keySize, 2048);
 				memset(buf, 0, sizeof(buf));
 				ret = sceRegMgrGetKeyBin(curDir->name, key->keyName, buf, readSize);
 
 				if(ret < 0)
 				{
-					if(ret == 0x800D000E)
+					if((uint32_t)ret == 0x800D000EU)
 						vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, "Not supported on this device");
 					else
 						vita2d_pgf_draw_textf(pgf, max_x, y, color, FONT_SIZE, "Error %08X", ret);
@@ -455,86 +464,96 @@ int main()
 
 		getButtons(&holdButtons, &pressedButtons);
 
-		if(pressedButtons & SCE_CTRL_START)
-			break;
-
-		if(holdButtons & SCE_CTRL_DOWN || holdButtons & SCE_CTRL_LEFT_ANALOG_DOWN)
-		{			
-			curPosList[posInd] = (curPosList[posInd] + 1) % curSize;
-
-			if(curPosList[posInd] - topList[posInd] >= MAX_POSITION && curSize > MAX_POSITION && topList[posInd] < (curSize - MAX_POSITION - 1))
-				topList[posInd]++;
-			else if(curPosList[posInd] == 0 && curSize > MAX_POSITION)
-				topList[posInd] = 0;
-		}
-		else if(holdButtons & SCE_CTRL_UP || holdButtons & SCE_CTRL_LEFT_ANALOG_UP)
+		if(!isImeDialogRunning())
 		{
-			if(--curPosList[posInd] < 0)
-			{
-				curPosList[posInd] = curSize - 1;
+			if(pressedButtons & SCE_CTRL_START)
+				break;
 
-				if(curSize > MAX_POSITION)
-				topList[posInd] = curSize - MAX_POSITION - 1;
+			if(holdButtons & SCE_CTRL_DOWN || holdButtons & SCE_CTRL_LEFT_ANALOG_DOWN)
+			{			
+				curPosList[posInd] = (curPosList[posInd] + 1) % curSize;
+
+				if(curPosList[posInd] - topList[posInd] >= MAX_POSITION && curSize > MAX_POSITION && topList[posInd] < (curSize - MAX_POSITION - 1))
+					topList[posInd]++;
+				else if(curPosList[posInd] == 0 && curSize > MAX_POSITION)
+					topList[posInd] = 0;
 			}
-			
-			if(curPosList[posInd] <= topList[posInd] && topList[posInd] && curSize > MAX_POSITION)
-				topList[posInd]--;
-		}
-
-		if(pressedButtons & SCE_CTRL_CROSS)
-		{
-			if(curPosList[posInd] == 0)
+			else if(holdButtons & SCE_CTRL_UP || holdButtons & SCE_CTRL_LEFT_ANALOG_UP)
 			{
-				if(curDir->parent) {
-					posInd--;
-					curDir = curDir->parent;
-				}
-
-				curPosList[posInd] = 0;
-				topList[posInd] = 0;
-			}
-			else if(curPosList[posInd]- 1 < curDir->numSubDirs && curDir->numSubDirs > 0)
-			{
-				curDir = curDir->subdirs[curPosList[posInd] - 1];
-
-				posInd++;
-				curPosList[posInd] = 0;
-				topList[posInd] = 0;
-			}
-			else if(curPosList[posInd] - 1 - curDir->numSubDirs >= 0 && curPosList[posInd] - 1 - curDir->numSubDirs < curDir->numKeys)
-			{
-				ret = -1;
-				memset(buf2, 0, sizeof(buf2));
-				RegistryKey *key = curDir->keys[curPosList[posInd] - 1 - curDir->numSubDirs];
-
-				if(key->keyType == KEY_TYPE_INT)
+				if(--curPosList[posInd] < 0)
 				{
-					ret = regMgrGetKeyInt(curDir->name, key->keyName);
-					sprintf(buf2, "%d", ret);
-				}
-				else if(key->keyType == KEY_TYPE_STR)
-					ret = sceRegMgrGetKeyStr(curDir->name, key->keyName, buf2, MIN(key->keySize, (int)sizeof(buf) - 1));
-				else if(key->keyType == KEY_TYPE_BIN)
-				{
-					int readSize = MIN(key->keySize, (int)sizeof(buf));
-					ret = sceRegMgrGetKeyBin(curDir->name, key->keyName, buf, readSize);
-					if (ret == 0)
-						convert2hex(buf, buf2, readSize);
-				}
+					curPosList[posInd] = curSize - 1;
 
-				if(ret >= 0)
-				{
-					initImeDialog(key->keyName, buf2, 2048);
-					writeDir = curDir;
-					keyIndex = curPosList[posInd] - 1 - curDir->numSubDirs;
+					if(curSize > MAX_POSITION)
+						topList[posInd] = curSize - MAX_POSITION - 1;
 				}
-
+				
+				if(curPosList[posInd] <= topList[posInd] && topList[posInd] && curSize > MAX_POSITION)
+					topList[posInd]--;
 			}
-		}
-		else if(pressedButtons & SCE_CTRL_CIRCLE && curDir->parent)
-		{
-			curDir = curDir->parent;
-			posInd--;
+
+			if(pressedButtons & SCE_CTRL_CROSS)
+			{
+				if(curPosList[posInd] == 0)
+				{
+					if(curDir->parent) {
+						posInd--;
+						curDir = curDir->parent;
+					}
+
+					curPosList[posInd] = 0;
+					topList[posInd] = 0;
+				}
+				else if(curPosList[posInd] - 1 < curDir->numSubDirs && curDir->numSubDirs > 0)
+				{
+					if(posInd + 1 < MAX_POS_DEPTH)
+					{
+						curDir = curDir->subdirs[curPosList[posInd] - 1];
+
+						posInd++;
+						curPosList[posInd] = 0;
+						topList[posInd] = 0;
+					}
+				}
+				else if(curPosList[posInd] - 1 - curDir->numSubDirs >= 0 && curPosList[posInd] - 1 - curDir->numSubDirs < curDir->numKeys)
+				{
+					ret = -1;
+					memset(buf2, 0, sizeof(buf2));
+					RegistryKey *key = curDir->keys[curPosList[posInd] - 1 - curDir->numSubDirs];
+
+					if(key->keyType == KEY_TYPE_INT)
+					{
+						int val = 0;
+						ret = sceRegMgrGetKeyInt(curDir->name, key->keyName, &val);
+						if (ret >= 0)
+							sprintf(buf2, "%d", val);
+					}
+					else if(key->keyType == KEY_TYPE_STR)
+						ret = sceRegMgrGetKeyStr(curDir->name, key->keyName, buf2, MIN(key->keySize, (int)sizeof(buf) - 1));
+					else if(key->keyType == KEY_TYPE_BIN)
+					{
+						int readSize = MIN(key->keySize, 2048);
+						ret = sceRegMgrGetKeyBin(curDir->name, key->keyName, buf, readSize);
+						if (ret == 0)
+						{
+							convert2hex(buf, buf2, readSize);
+							if (strlen(buf2) > SCE_IME_DIALOG_MAX_TEXT_LENGTH)
+								ret = -1;
+						}
+					}
+
+					if(ret >= 0 && initImeDialog(key->keyName, buf2, SCE_IME_DIALOG_MAX_TEXT_LENGTH) >= 0)
+					{
+						writeDir = curDir;
+						keyIndex = curPosList[posInd] - 1 - curDir->numSubDirs;
+					}
+				}
+			}
+			else if(pressedButtons & SCE_CTRL_CIRCLE && curDir->parent)
+			{
+				curDir = curDir->parent;
+				posInd--;
+			}
 		}
 
 		if(writeRet < 0)
