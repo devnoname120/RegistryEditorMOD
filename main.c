@@ -95,7 +95,10 @@ void initializeRegistryDirectory(RegistryDirectory *root)
 	RegistryDirectory *curDir = root;
 	int i = 0;
 
-	while(i < REGDATA_SIZE)
+	if(!regData || regDataSize <= 0)
+		return;
+
+	while(i < regDataSize)
 	{
 		//printf("%d\n", i);
 		if(startsWith(curDir->name, regData[i].keyPath) && strcmp(curDir->name, regData[i].keyPath) != 0)
@@ -149,11 +152,12 @@ void freeRegistryDirectoryTree(RegistryDirectory *dir)
 		freeRegistryDirectoryTree(dir->subdirs[i]);
 	}
 
+	free(dir->subdirs);
+	free(dir->keys);
+
 	if(strcmp(dir->name, "/")) //Don't free root
 	{
 		free(dir->name);
-		free(dir->subdirs);
-		free(dir->keys);
 		free(dir);
 	}
 }
@@ -308,7 +312,11 @@ int main()
 
 	sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
 	initSceAppUtil();
-	initializeRegistryDirectory(&root);
+	int loadRet = loadRegistryData();
+	if(loadRet == 0)
+		initializeRegistryDirectory(&root);
+	else
+		curPosList[0] = 0;
 
 	vita2d_init();
 	pgf = vita2d_load_default_pgf();
@@ -354,7 +362,12 @@ int main()
 		curSize = curDir->numSubDirs + curDir->numKeys + 1;
 		drawScrollBar(topList[posInd], curSize);
 
-		if(curDir->parent && !topList[posInd])
+		if(loadRet < 0)
+		{
+			vita2d_pgf_draw_textf(pgf, 20, 4 * FONT_Y_SPACE, RED, FONT_SIZE, "Error loading %s: 0x%08X", REGISTRY_DB_PATH, loadRet);
+			vita2d_pgf_draw_text(pgf, 20, 5 * FONT_Y_SPACE, WHITE, FONT_SIZE, "Press START to exit");
+		}
+		else if(curDir->parent && !topList[posInd])
 			vita2d_pgf_draw_text(pgf, 20, 4 * FONT_Y_SPACE, (!curPosList[posInd]) ? GREEN : CYAN, FONT_SIZE, "..");
 
 		for(int i = topList[posInd]; i < curDir->numSubDirs && (i - topList[posInd]) < MAX_POSITION; i++)
@@ -405,8 +418,9 @@ int main()
 			}
 			else if(key->keyType == KEY_TYPE_STR)
 			{
-				memset(buf, 0, 2048);
-				ret = sceRegMgrGetKeyStr(curDir->name, key->keyName, buf, key->keySize);
+				int readSize = MIN(key->keySize, (int)sizeof(buf) - 1);
+				memset(buf, 0, sizeof(buf));
+				ret = sceRegMgrGetKeyStr(curDir->name, key->keyName, buf, readSize);
 
 				if(ret < 0)
 				{
@@ -420,8 +434,9 @@ int main()
 			}
 			else if(key->keyType == KEY_TYPE_BIN)
 			{
-				memset(buf, 0, 2048);
-				ret = sceRegMgrGetKeyBin(curDir->name, key->keyName, buf, key->keySize);
+				int readSize = MIN(key->keySize, (int)sizeof(buf));
+				memset(buf, 0, sizeof(buf));
+				ret = sceRegMgrGetKeyBin(curDir->name, key->keyName, buf, readSize);
 
 				if(ret < 0)
 				{
@@ -432,7 +447,7 @@ int main()
 				}
 				else
 				{
-					convert2hex(buf, buf2, key->keySize);
+					convert2hex(buf, buf2, readSize);
 					vita2d_pgf_draw_text(pgf, max_x, y, color, FONT_SIZE, buf2);
 				}
 			}
@@ -486,10 +501,10 @@ int main()
 				curPosList[posInd] = 0;
 				topList[posInd] = 0;
 			}
-			else
+			else if(curPosList[posInd] - 1 - curDir->numSubDirs >= 0 && curPosList[posInd] - 1 - curDir->numSubDirs < curDir->numKeys)
 			{
 				ret = -1;
-				memset(buf2, 0, 2048);
+				memset(buf2, 0, sizeof(buf2));
 				RegistryKey *key = curDir->keys[curPosList[posInd] - 1 - curDir->numSubDirs];
 
 				if(key->keyType == KEY_TYPE_INT)
@@ -498,12 +513,13 @@ int main()
 					sprintf(buf2, "%d", ret);
 				}
 				else if(key->keyType == KEY_TYPE_STR)
-					ret = sceRegMgrGetKeyStr(curDir->name, key->keyName, buf2, key->keySize);
+					ret = sceRegMgrGetKeyStr(curDir->name, key->keyName, buf2, MIN(key->keySize, (int)sizeof(buf) - 1));
 				else if(key->keyType == KEY_TYPE_BIN)
 				{
-					ret = sceRegMgrGetKeyBin(curDir->name, key->keyName, buf, key->keySize);
+					int readSize = MIN(key->keySize, (int)sizeof(buf));
+					ret = sceRegMgrGetKeyBin(curDir->name, key->keyName, buf, readSize);
 					if (ret == 0)
-						convert2hex(buf, buf2, key->keySize);
+						convert2hex(buf, buf2, readSize);
 				}
 
 				if(ret >= 0)
@@ -533,6 +549,7 @@ int main()
 	vita2d_fini();
 	vita2d_free_pgf(pgf);
 	freeRegistryDirectoryTree(&root);
+	freeRegistryData();
 
 	sceKernelExitProcess(0);
 	return 0;

@@ -1,1337 +1,539 @@
 #include "regs.h"
 
-RegistryKey regData[] = {
-		{"/CONFIG/ACCESSIBILITY/",              "bold_text",                 0, 4},
-		{"/CONFIG/ACCESSIBILITY/",              "contrast",                  0, 4},
-		{"/CONFIG/ACCESSIBILITY/",              "invert_color",              0, 4},
-		{"/CONFIG/ACCESSIBILITY/",              "keyremap_data",             2, 16},
-		{"/CONFIG/ACCESSIBILITY/",              "keyremap_enable",           0, 4},
-		{"/CONFIG/ACCESSIBILITY/",              "large_text",                0, 4},
-		{"/CONFIG/ACCESSIBILITY/",              "shortcut",                  0, 4},
-		{"/CONFIG/ACCESSIBILITY/",              "zoom",                      0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "char_bg_color",             0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "char_bg_opacity",           0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "char_color",                0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "char_edge",                 0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "char_edge_color",           0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "char_opacity",              0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "char_size",                 0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "content_specific",          0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "enable_cc",                 0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "font_type",                 0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "window_color",              0, 4},
-		{"/CONFIG/ACCESSIBILITY/CC/",           "window_opacity",            0, 4},
-		{"/CONFIG/BROWSER/",                    "web_security_status",       0, 4},
-		{"/CONFIG/BROWSER/ADDIN/TRENDMICRO/",   "tm_ec_ttl",                 0, 4},
-		{"/CONFIG/BROWSER/ADDIN/TRENDMICRO/",   "tm_ec_ttl_update_time",     2, 8},
-		{"/CONFIG/BROWSER/ADDIN/TRENDMICRO/",   "tm_service",                0, 4},
-		{"/CONFIG/BROWSER/ADDIN/TRENDMICRO/",   "tm_service_sub_status",     0, 4},
-		{"/CONFIG/BROWSER/DEBUG/",              "enable_fgdl",               0, 4},
-		{"/CONFIG/BROWSER/DEBUG/",              "force_create_webcore_mini", 0, 4},
-		{"/CONFIG/BROWSER/DEBUG/",              "net_dbg_config",            0, 4},
-		{"/CONFIG/BT/",                         "bt_config",                 0, 4},
-		{"/CONFIG/BT/",                         "bt_enable",                 0, 4},
-		{"/CONFIG/BT/",                         "bt_mic",                    0, 4},
-		{"/CONFIG/BT/00/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/01/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/02/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/03/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/04/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/05/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/06/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/07/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/08/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/09/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/10/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/11/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/12/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/13/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/14/",                      "info",                      2, 1928},
-		{"/CONFIG/BT/15/",                      "info",                      2, 1928},
-		{"/CONFIG/COREDUMP/",                   "always_encrypt_dump",       0, 4},
-		{"/CONFIG/COREDUMP/",                   "dest_hostpath",             1, 1024},
-		{"/CONFIG/COREDUMP/",                   "dump_level",                0, 4},
-		{"/CONFIG/COREDUMP/",                   "force_dump_on_devmode",     0, 4},
-		{"/CONFIG/COREDUMP/CRASHREPORT/",       "keep_corefiles",            0, 4},
-		{"/CONFIG/COREDUMP/UPLOADER/",          "auto_flag",                 0, 4},
-		{"/CONFIG/COREDUMP/UPLOADER/",          "enable_flag",               0, 4},
-		{"/CONFIG/COREDUMP/UPLOADER/",          "url",                       1, 1024},
-		{"/CONFIG/DATE/",                       "auto_summer_time",          0, 4},
-		{"/CONFIG/DATE/",                       "date_format",               0, 4},
-		{"/CONFIG/DATE/",                       "set_automatically",         0, 4},
-		{"/CONFIG/DATE/",                       "summer_time",               0, 4},
-		{"/CONFIG/DATE/",                       "time_format",               0, 4},
-		{"/CONFIG/DATE/",                       "time_zone",                 0, 4},
-		{"/CONFIG/DISPLAY/",                    "brightness",                0, 4},
-		{"/CONFIG/DISPLAY/",                    "color_space_mode",          0, 4},
-		{"/CONFIG/DISPLAY/",                    "dimming_interval",          0, 4},
-		{"/CONFIG/DISPLAY/",                    "hdmi_out_scaling_ratio",    0, 4},
-		{"/CONFIG/DISPLAY/",                    "hdmi_resolution_mode",      0, 4},
-		{"/CONFIG/DISPLAY/",                    "rgb_range_mode",            0, 4},
-		{"/CONFIG/DTCPIP/",                     "devcert",                   2, 3},
-		{"/CONFIG/EMAIL/",                      "enable_auto_start",         0, 4},
-		{"/CONFIG/EMAIL/",                      "fetch_interval",            0, 4},
-		{"/CONFIG/GAME/",                       "fake_contents_max",         0, 4},
-		{"/CONFIG/GAME/",                       "fake_free_space",           0, 4},
-		{"/CONFIG/GAME/",                       "fake_free_space_quota",     0, 4},
-		{"/CONFIG/GAME/",                       "fake_no_memory_card",       0, 4},
-		{"/CONFIG/GAME/",                       "fake_savedata_owner",       0, 4},
-		{"/CONFIG/GAME/",                       "fake_sdslot_broken",        0, 4},
-		{"/CONFIG/GAME/",                       "init_safememory",           0, 4},
-		{"/CONFIG/GAME/",                       "show_debug_info",           0, 4},
-		{"/CONFIG/IME/",                        "auto_capitalization",       0, 4},
-		{"/CONFIG/IME/",                        "kb_ja_input_method",        0, 4},
-		{"/CONFIG/IME/",                        "kb_key_repeat_interval",    0, 4},
-		{"/CONFIG/IME/",                        "kb_key_repeat_start",       0, 4},
-		{"/CONFIG/IME/",                        "kb_type",                   0, 4},
-		{"/CONFIG/IME/",                        "kb_zh_t_input_method",      0, 4},
-		{"/CONFIG/IME/",                        "last_unit",                 0, 4},
-		{"/CONFIG/IME/",                        "predictive_text",           0, 4},
-		{"/CONFIG/IME/",                        "ui_hint",                   0, 4},
-		{"/CONFIG/IME/BRAZILIAN_PORTUGUESE/",   "input_type",                0, 4},
-		{"/CONFIG/IME/DANISH/",                 "input_type",                0, 4},
-		{"/CONFIG/IME/DUTCH/",                  "input_type",                0, 4},
-		{"/CONFIG/IME/FINNISH/",                "input_type",                0, 4},
-		{"/CONFIG/IME/FRENCH/",                 "input_type",                0, 4},
-		{"/CONFIG/IME/GERMAN/",                 "input_type",                0, 4},
-		{"/CONFIG/IME/ITALIAN/",                "input_type",                0, 4},
-		{"/CONFIG/IME/JAPANESE/",               "input_type",                0, 4},
-		{"/CONFIG/IME/KOREAN/",                 "input_type",                0, 4},
-		{"/CONFIG/IME/NORWEGIAN/",              "input_type",                0, 4},
-		{"/CONFIG/IME/POLISH/",                 "input_type",                0, 4},
-		{"/CONFIG/IME/PORTUGUESE/",             "input_type",                0, 4},
-		{"/CONFIG/IME/RUSSIAN/",                "input_type",                0, 4},
-		{"/CONFIG/IME/SIMPLIFIED_CHINESE/",     "input_type",                0, 4},
-		{"/CONFIG/IME/SPANISH/",                "input_type",                0, 4},
-		{"/CONFIG/IME/SWEDISH/",                "input_type",                0, 4},
-		{"/CONFIG/IME/TRADITIONAL_CHINESE_HK/", "input_type",                0, 4},
-		{"/CONFIG/IME/TRADITIONAL_CHINESE_TW/", "input_type",                0, 4},
-		{"/CONFIG/IME/TURKISH/",                "input_type",                0, 4},
-		{"/CONFIG/IME/UK_ENGLISH/",             "input_type",                0, 4},
-		{"/CONFIG/IME/US_ENGLISH/",             "input_type",                0, 4},
-		{"/CONFIG/LOCATION/",                   "age_permit_state",          0, 4},
-		{"/CONFIG/LOCATION/",                   "debug_permission",          0, 4},
-		{"/CONFIG/LOCATION/",                   "debug_permission_status",   0, 4},
-		{"/CONFIG/LOCATION/",                   "emulation_mode",            0, 4},
-		{"/CONFIG/LOCATION/",                   "enable_locale",             0, 4},
-		{"/CONFIG/LOCATION/",                   "enable_locale_last",        0, 4},
-		{"/CONFIG/LOCATION/",                   "enable_log",                0, 4},
-		{"/CONFIG/LOCATION/",                   "enable_parental",           0, 4},
-		{"/CONFIG/LOCATION/",                   "enable_service",            0, 4},
-		{"/CONFIG/LOCATION/",                   "last_latitude",             1, 12},
-		{"/CONFIG/LOCATION/",                   "last_longitude",            1, 12},
-		{"/CONFIG/LOCATION/",                   "last_update_counter",       0, 4},
-		{"/CONFIG/LOCATION/",                   "make_ap_invisible",         0, 4},
-		{"/CONFIG/LOCATION/",                   "permit_age",                0, 4},
-		{"/CONFIG/LOCATION/",                   "update_counter",            0, 4},
-		{"/CONFIG/LOCATION/",                   "xps_config",                2, 41},
-		{"/CONFIG/MTP/",                        "interface_type",            0, 4},
-		{"/CONFIG/MTP/NET/",                    "num_hosts",                 0, 4},
-		{"/CONFIG/MTP/NET/00/",                 "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET/00/",                 "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET/00/",                 "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET/00/",                 "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET/00/",                 "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET/00/",                 "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET/01/",                 "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET/01/",                 "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET/01/",                 "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET/01/",                 "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET/01/",                 "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET/01/",                 "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET/02/",                 "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET/02/",                 "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET/02/",                 "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET/02/",                 "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET/02/",                 "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET/02/",                 "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET/03/",                 "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET/03/",                 "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET/03/",                 "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET/03/",                 "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET/03/",                 "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET/03/",                 "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET/04/",                 "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET/04/",                 "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET/04/",                 "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET/04/",                 "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET/04/",                 "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET/04/",                 "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET/05/",                 "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET/05/",                 "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET/05/",                 "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET/05/",                 "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET/05/",                 "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET/05/",                 "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET/06/",                 "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET/06/",                 "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET/06/",                 "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET/06/",                 "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET/06/",                 "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET/06/",                 "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET/07/",                 "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET/07/",                 "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET/07/",                 "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET/07/",                 "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET/07/",                 "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET/07/",                 "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/",                   "num_hosts",                 0, 4},
-		{"/CONFIG/MTP/NET2/00/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET2/00/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET2/00/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET2/00/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET2/00/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET2/00/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/00/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET2/01/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET2/01/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET2/01/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET2/01/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET2/01/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET2/01/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/01/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET2/02/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET2/02/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET2/02/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET2/02/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET2/02/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET2/02/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/02/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET2/03/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET2/03/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET2/03/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET2/03/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET2/03/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET2/03/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/03/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET2/04/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET2/04/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET2/04/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET2/04/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET2/04/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET2/04/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/04/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET2/05/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET2/05/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET2/05/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET2/05/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET2/05/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET2/05/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/05/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET2/06/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET2/06/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET2/06/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET2/06/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET2/06/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET2/06/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/06/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET2/07/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET2/07/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET2/07/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET2/07/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET2/07/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET2/07/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET2/07/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET3/",                   "num_hosts",                 0, 4},
-		{"/CONFIG/MTP/NET3/00/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET3/00/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET3/00/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET3/00/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET3/00/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET3/00/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET3/00/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET3/01/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET3/01/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET3/01/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET3/01/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET3/01/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET3/01/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET3/01/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET3/02/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET3/02/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET3/02/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET3/02/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET3/02/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET3/02/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET3/02/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET3/03/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET3/03/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET3/03/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET3/03/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET3/03/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET3/03/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET3/03/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET3/04/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET3/04/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET3/04/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET3/04/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET3/04/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET3/04/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET3/04/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET3/05/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET3/05/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET3/05/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET3/05/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET3/05/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET3/05/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET3/05/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET3/06/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET3/06/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET3/06/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET3/06/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET3/06/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET3/06/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET3/06/",                "mac_address",               2, 6},
-		{"/CONFIG/MTP/NET3/07/",                "assigned",                  0, 4},
-		{"/CONFIG/MTP/NET3/07/",                "config_flag",               0, 4},
-		{"/CONFIG/MTP/NET3/07/",                "host_id",                   2, 16},
-		{"/CONFIG/MTP/NET3/07/",                "host_name",                 1, 126},
-		{"/CONFIG/MTP/NET3/07/",                "host_type",                 0, 4},
-		{"/CONFIG/MTP/NET3/07/",                "last_connected_time",       2, 8},
-		{"/CONFIG/MTP/NET3/07/",                "mac_address",               2, 6},
-		{"/CONFIG/MUSIC/MUSIC_APP/",            "audio_balance",             0, 4},
-		{"/CONFIG/MUSIC/MUSIC_APP/",            "audio_equalize_type",       0, 4},
-		{"/CONFIG/MUSIC/MUSIC_APP/",            "audio_normalizer",          0, 4},
-		{"/CONFIG/MUSIC/MUSIC_APP/",            "impose_audio_balance",      0, 4},
-		{"/CONFIG/MUSIC/MUSIC_APP/",            "repeat_mode",               0, 4},
-		{"/CONFIG/MUSIC/MUSIC_APP/",            "shuffle_mode",              0, 4},
-		{"/CONFIG/NET/",                        "adhoc_channel",             0, 4},
-		{"/CONFIG/NET/",                        "adhoc_ssid",                1, 33},
-		{"/CONFIG/NET/",                        "ap_auto_config",            0, 4},
-		{"/CONFIG/NET/",                        "emulation_if",              0, 4},
-		{"/CONFIG/NET/",                        "emulation_type",            0, 4},
-		{"/CONFIG/NET/",                        "enable_impose_scanlist",    0, 4},
-		{"/CONFIG/NET/",                        "enable_tcpdump_log",        0, 4},
-		{"/CONFIG/NET/",                        "fake_3g_if",                0, 4},
-		{"/CONFIG/NET/",                        "icm_type",                  0, 4},
-		{"/CONFIG/NET/",                        "net_flag",                  0, 4},
-		{"/CONFIG/NET/",                        "primary_dns_for_3g",        1, 16},
-		{"/CONFIG/NET/",                        "pspnet_adhoc_ssid_prefix",  1, 4},
-		{"/CONFIG/NET/",                        "secondary_dns_for_3g",      1, 16},
-		{"/CONFIG/NET/",                        "ssl_cert_ignorable",        0, 4},
-		{"/CONFIG/NET/",                        "wifi_config",               0, 4},
-		{"/CONFIG/NET/",                        "wifi_flag",                 0, 4},
-		{"/CONFIG/NET/",                        "wifi_power_save",           0, 4},
-		{"/CONFIG/NET/",                        "wol_config",                0, 4},
-		{"/CONFIG/NET/01/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/01/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/01/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/01/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/01/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/01/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/01/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/01/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/01/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/01/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/01/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/01/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/01/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/01/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/01/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/01/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/01/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/01/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/01/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/01/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/01/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/01/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/01/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/01/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/01/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/02/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/02/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/02/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/02/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/02/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/02/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/02/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/02/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/02/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/02/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/02/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/02/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/02/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/02/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/02/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/02/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/02/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/02/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/02/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/02/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/02/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/02/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/02/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/02/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/02/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/03/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/03/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/03/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/03/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/03/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/03/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/03/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/03/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/03/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/03/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/03/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/03/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/03/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/03/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/03/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/03/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/03/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/03/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/03/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/03/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/03/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/03/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/03/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/03/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/03/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/04/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/04/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/04/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/04/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/04/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/04/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/04/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/04/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/04/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/04/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/04/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/04/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/04/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/04/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/04/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/04/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/04/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/04/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/04/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/04/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/04/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/04/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/04/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/04/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/04/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/05/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/05/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/05/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/05/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/05/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/05/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/05/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/05/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/05/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/05/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/05/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/05/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/05/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/05/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/05/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/05/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/05/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/05/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/05/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/05/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/05/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/05/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/05/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/05/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/05/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/06/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/06/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/06/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/06/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/06/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/06/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/06/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/06/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/06/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/06/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/06/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/06/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/06/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/06/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/06/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/06/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/06/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/06/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/06/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/06/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/06/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/06/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/06/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/06/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/06/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/07/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/07/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/07/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/07/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/07/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/07/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/07/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/07/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/07/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/07/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/07/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/07/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/07/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/07/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/07/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/07/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/07/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/07/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/07/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/07/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/07/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/07/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/07/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/07/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/07/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/08/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/08/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/08/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/08/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/08/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/08/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/08/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/08/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/08/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/08/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/08/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/08/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/08/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/08/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/08/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/08/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/08/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/08/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/08/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/08/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/08/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/08/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/08/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/08/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/08/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/09/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/09/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/09/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/09/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/09/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/09/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/09/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/09/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/09/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/09/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/09/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/09/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/09/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/09/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/09/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/09/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/09/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/09/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/09/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/09/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/09/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/09/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/09/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/09/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/09/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/10/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/10/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/10/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/10/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/10/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/10/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/10/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/10/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/10/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/10/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/10/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/10/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/10/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/10/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/10/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/10/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/10/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/10/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/10/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/10/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/10/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/10/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/10/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/10/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/10/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/11/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/11/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/11/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/11/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/11/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/11/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/11/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/11/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/11/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/11/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/11/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/11/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/11/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/11/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/11/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/11/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/11/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/11/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/11/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/11/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/11/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/11/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/11/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/11/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/11/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/12/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/12/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/12/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/12/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/12/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/12/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/12/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/12/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/12/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/12/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/12/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/12/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/12/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/12/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/12/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/12/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/12/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/12/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/12/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/12/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/12/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/12/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/12/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/12/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/12/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/13/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/13/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/13/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/13/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/13/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/13/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/13/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/13/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/13/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/13/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/13/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/13/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/13/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/13/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/13/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/13/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/13/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/13/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/13/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/13/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/13/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/13/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/13/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/13/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/13/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/14/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/14/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/14/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/14/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/14/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/14/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/14/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/14/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/14/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/14/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/14/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/14/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/14/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/14/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/14/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/14/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/14/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/14/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/14/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/14/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/14/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/14/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/14/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/14/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/14/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/15/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/15/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/15/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/15/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/15/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/15/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/15/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/15/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/15/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/15/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/15/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/15/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/15/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/15/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/15/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/15/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/15/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/15/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/15/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/15/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/15/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/15/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/15/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/15/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/15/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/16/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/16/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/16/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/16/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/16/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/16/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/16/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/16/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/16/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/16/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/16/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/16/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/16/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/16/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/16/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/16/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/16/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/16/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/16/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/16/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/16/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/16/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/16/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/16/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/16/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/17/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/17/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/17/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/17/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/17/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/17/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/17/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/17/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/17/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/17/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/17/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/17/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/17/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/17/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/17/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/17/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/17/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/17/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/17/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/17/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/17/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/17/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/17/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/17/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/17/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/18/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/18/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/18/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/18/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/18/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/18/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/18/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/18/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/18/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/18/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/18/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/18/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/18/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/18/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/18/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/18/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/18/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/18/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/18/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/18/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/18/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/18/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/18/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/18/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/18/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/19/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/19/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/19/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/19/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/19/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/19/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/19/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/19/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/19/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/19/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/19/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/19/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/19/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/19/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/19/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/19/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/19/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/19/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/19/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/19/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/19/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/19/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/19/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/19/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/19/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/20/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/20/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/20/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/20/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/20/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/20/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/20/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/20/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/20/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/20/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/20/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/20/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/20/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/20/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/20/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/20/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/20/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/20/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/20/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/20/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/20/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/20/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/20/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/20/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/20/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/21/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/21/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/21/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/21/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/21/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/21/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/21/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/21/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/21/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/21/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/21/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/21/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/21/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/21/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/21/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/21/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/21/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/21/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/21/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/21/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/21/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/21/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/21/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/21/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/21/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/22/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/22/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/22/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/22/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/22/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/22/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/22/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/22/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/22/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/22/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/22/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/22/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/22/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/22/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/22/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/22/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/22/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/22/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/22/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/22/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/22/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/22/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/22/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/22/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/22/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/23/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/23/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/23/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/23/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/23/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/23/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/23/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/23/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/23/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/23/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/23/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/23/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/23/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/23/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/23/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/23/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/23/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/23/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/23/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/23/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/23/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/23/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/23/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/23/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/23/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/24/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/24/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/24/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/24/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/24/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/24/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/24/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/24/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/24/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/24/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/24/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/24/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/24/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/24/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/24/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/24/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/24/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/24/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/24/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/24/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/24/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/24/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/24/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/24/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/24/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/25/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/25/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/25/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/25/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/25/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/25/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/25/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/25/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/25/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/25/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/25/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/25/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/25/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/25/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/25/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/25/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/25/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/25/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/25/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/25/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/25/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/25/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/25/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/25/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/25/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/26/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/26/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/26/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/26/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/26/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/26/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/26/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/26/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/26/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/26/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/26/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/26/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/26/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/26/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/26/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/26/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/26/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/26/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/26/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/26/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/26/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/26/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/26/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/26/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/26/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/27/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/27/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/27/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/27/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/27/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/27/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/27/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/27/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/27/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/27/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/27/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/27/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/27/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/27/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/27/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/27/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/27/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/27/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/27/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/27/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/27/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/27/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/27/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/27/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/27/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/28/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/28/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/28/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/28/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/28/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/28/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/28/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/28/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/28/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/28/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/28/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/28/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/28/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/28/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/28/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/28/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/28/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/28/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/28/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/28/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/28/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/28/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/28/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/28/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/28/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/29/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/29/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/29/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/29/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/29/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/29/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/29/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/29/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/29/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/29/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/29/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/29/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/29/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/29/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/29/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/29/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/29/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/29/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/29/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/29/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/29/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/29/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/29/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/29/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/29/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/30/APP/",                 "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/30/APP/",                 "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/30/APP/",                 "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/30/COMMON/",              "conf_flag",                 0, 4},
-		{"/CONFIG/NET/30/COMMON/",              "conf_name",                 1, 65},
-		{"/CONFIG/NET/30/COMMON/",              "conf_serial_no",            0, 4},
-		{"/CONFIG/NET/30/COMMON/",              "conf_type",                 0, 4},
-		{"/CONFIG/NET/30/COMMON/",              "device",                    0, 4},
-		{"/CONFIG/NET/30/COMMON/",              "enable_auto_connect",       0, 4},
-		{"/CONFIG/NET/30/COMMON/",              "ether_mode",                0, 4},
-		{"/CONFIG/NET/30/COMMON/",              "mtu",                       0, 4},
-		{"/CONFIG/NET/30/IP/",                  "auth_key",                  1, 128},
-		{"/CONFIG/NET/30/IP/",                  "auth_name",                 1, 128},
-		{"/CONFIG/NET/30/IP/",                  "default_route",             1, 16},
-		{"/CONFIG/NET/30/IP/",                  "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/30/IP/",                  "dns_flag",                  0, 4},
-		{"/CONFIG/NET/30/IP/",                  "ip_address",                1, 16},
-		{"/CONFIG/NET/30/IP/",                  "ip_config",                 0, 4},
-		{"/CONFIG/NET/30/IP/",                  "netmask",                   1, 16},
-		{"/CONFIG/NET/30/IP/",                  "primary_dns",               1, 16},
-		{"/CONFIG/NET/30/IP/",                  "secondary_dns",             1, 16},
-		{"/CONFIG/NET/30/WIFI/",                "ssid",                      1, 33},
-		{"/CONFIG/NET/30/WIFI/",                "wep_key",                   1, 27},
-		{"/CONFIG/NET/30/WIFI/",                "wifi_security",             0, 4},
-		{"/CONFIG/NET/30/WIFI/",                "wpa_key",                   1, 65},
-		{"/CONFIG/NET/ETH/APP/",                "http_proxy_flag",           0, 4},
-		{"/CONFIG/NET/ETH/APP/",                "http_proxy_port",           0, 4},
-		{"/CONFIG/NET/ETH/APP/",                "http_proxy_server",         1, 256},
-		{"/CONFIG/NET/ETH/COMMON/",             "config_done",               0, 4},
-		{"/CONFIG/NET/ETH/COMMON/",             "mtu",                       0, 4},
-		{"/CONFIG/NET/ETH/IP/",                 "auth_key",                  1, 128},
-		{"/CONFIG/NET/ETH/IP/",                 "auth_name",                 1, 128},
-		{"/CONFIG/NET/ETH/IP/",                 "default_route",             1, 16},
-		{"/CONFIG/NET/ETH/IP/",                 "dhcp_hostname",             1, 256},
-		{"/CONFIG/NET/ETH/IP/",                 "dns_flag",                  0, 4},
-		{"/CONFIG/NET/ETH/IP/",                 "ip_address",                1, 16},
-		{"/CONFIG/NET/ETH/IP/",                 "ip_config",                 0, 4},
-		{"/CONFIG/NET/ETH/IP/",                 "netmask",                   1, 16},
-		{"/CONFIG/NET/ETH/IP/",                 "primary_dns",               1, 16},
-		{"/CONFIG/NET/ETH/IP/",                 "secondary_dns",             1, 16},
-		{"/CONFIG/NP/",                         "account_id",                2, 8},
-		{"/CONFIG/NP/",                         "country",                   1, 3},
-		{"/CONFIG/NP/",                         "current_account",           0, 4},
-		{"/CONFIG/NP/",                         "debug",                     0, 4},
-		{"/CONFIG/NP/",                         "debug_ingame_commerce2",    0, 4},
-		{"/CONFIG/NP/",                         "debug_upgradable",          0, 4},
-		{"/CONFIG/NP/",                         "dob",                       0, 4},
-		{"/CONFIG/NP/",                         "download_confirmed",        0, 4},
-		{"/CONFIG/NP/",                         "enable_np",                 0, 4},
-		{"/CONFIG/NP/",                         "env",                       1, 17},
-		{"/CONFIG/NP/",                         "has_subaccount",            0, 4},
-		{"/CONFIG/NP/",                         "lang",                      1, 6},
-		{"/CONFIG/NP/",                         "login_id",                  1, 65},
-		{"/CONFIG/NP/",                         "mob",                       0, 4},
-		{"/CONFIG/NP/",                         "nav_only",                  0, 4},
-		{"/CONFIG/NP/",                         "np_ad_clock_diff",          0, 4},
-		{"/CONFIG/NP/",                         "np_geo_filtering",          0, 4},
-		{"/CONFIG/NP/",                         "password",                  1, 31},
-		{"/CONFIG/NP/",                         "pc_store_front",            0, 4},
-		{"/CONFIG/NP/",                         "title_id",                  1, 37},
-		{"/CONFIG/NP/",                         "yob",                       0, 4},
-		{"/CONFIG/NP2/",                        "auto_download",             0, 4},
-		{"/CONFIG/NP2/",                        "current_account2",          0, 4},
-		{"/CONFIG/NP2/",                        "debug_drm_loose_bind",      0, 4},
-		{"/CONFIG/NP2/",                        "fake_plus",                 0, 4},
-		{"/CONFIG/NP2/",                        "fake_ratelimit",            0, 4},
-		{"/CONFIG/NP2/",                        "ignore_titleid",            0, 4},
-		{"/CONFIG/NP2/",                        "privacy_confirmation",      0, 4},
-		{"/CONFIG/NP2/",                        "test_patch",                0, 4},
-		{"/CONFIG/NP2/",                        "tpps_proxy_flag",           0, 4},
-		{"/CONFIG/NP2/",                        "tpps_proxy_password",       1, 65},
-		{"/CONFIG/NP2/",                        "tpps_proxy_port",           0, 4},
-		{"/CONFIG/NP2/",                        "tpps_proxy_server",         1, 256},
-		{"/CONFIG/NP2/",                        "tpps_proxy_user_name",      1, 65},
-		{"/CONFIG/NP2/",                        "trophy_setup_dialog_debug", 0, 4},
-		{"/CONFIG/NP2/AUTOUPDATE/",             "application",               0, 4},
-		{"/CONFIG/NP2/AUTOUPDATE/",             "enable",                    0, 4},
-		{"/CONFIG/NP2/AUTOUPDATE/",             "save_data",                 0, 4},
-		{"/CONFIG/NP2/AUTOUPDATE/",             "system",                    0, 4},
-		{"/CONFIG/NP2/AUTOUPDATE/",             "trophy",                    0, 4},
-		{"/CONFIG/NP2/FACEBOOK/",               "access_token",              1, 256},
-		{"/CONFIG/NP2/FACEBOOK/",               "account",                   1, 320},
-		{"/CONFIG/NP2/FACEBOOK/",               "game_integrations",         0, 4},
-		{"/CONFIG/NP2/FACEBOOK/",               "session_key",               1, 151},
-		{"/CONFIG/NP2/FACEBOOK/",               "session_secret",            1, 33},
-		{"/CONFIG/NP2/FACEBOOK/",               "share_purchase",            0, 4},
-		{"/CONFIG/NP2/FACEBOOK/",               "share_rating",              0, 4},
-		{"/CONFIG/NP2/FACEBOOK/",               "share_trophy",              0, 4},
-		{"/CONFIG/NP2/FACEBOOK/",               "uid",                       1, 21},
-		{"/CONFIG/NP2/PSNMSG/",                 "fetch_interval",            0, 4},
-		{"/CONFIG/NP2/TELEPORT/",               "enable_media_transfer",     0, 4},
-		{"/CONFIG/NP2/TELEPORT/",               "initial_target",            0, 4},
-		{"/CONFIG/NP2/TELEPORT/",               "passcode_client",           1, 32},
-		{"/CONFIG/NP2/TELEPORT/",               "passcode_server",           1, 32},
-		{"/CONFIG/NP2/TELEPORT/",               "target_name",               1, 64},
-		{"/CONFIG/NP2/TELEPORT/",               "wol_target_mac_address",    2, 32},
-		{"/CONFIG/NP2/TWITTER/",                "access_token",              1, 64},
-		{"/CONFIG/NP2/TWITTER/",                "access_token_secret",       1, 64},
-		{"/CONFIG/NP_MULTI/",                   "accountname_00",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_01",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_02",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_03",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_04",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_05",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_06",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_07",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_08",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_09",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_10",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_11",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_12",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_13",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_14",            1, 32},
-		{"/CONFIG/NP_MULTI/",                   "accountname_15",            1, 32},
-		{"/CONFIG/PHOTO/",                      "debug_screenshot",          0, 4},
-		{"/CONFIG/PHOTO/",                      "debug_screenshot_format",   0, 4},
-		{"/CONFIG/POWER_SAVING/",               "controller_off_interval",   0, 4},
-		{"/CONFIG/POWER_SAVING/",               "suspend_interval",          0, 4},
-		{"/CONFIG/PS4LINK/",                    "counter",                   0, 4},
-		{"/CONFIG/PS4LINK/",                    "keys",                      2, 128},
-		{"/CONFIG/PSM/",                        "revocation_check_req",      0, 4},
-		{"/CONFIG/PSNOW/",                      "app_cached_url",            1, 256},
-		{"/CONFIG/PSPEMU/",                     "emu_list_flag",             0, 4},
-		{"/CONFIG/PSPEMU/",                     "enable_list",               0, 4},
-		{"/CONFIG/PSPEMU/",                     "pocketstation_first_boot",  0, 4},
-		{"/CONFIG/PSPEMU/",                     "ps1_first_boot",            0, 4},
-		{"/CONFIG/PSPEMU/",                     "psp_first_boot",            0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "camera_direction",          0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "color_space",               0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "delete_contents",           0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "disp_filter",               0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "ra_down",                   0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "ra_left",                   0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "ra_right",                  0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "ra_up",                     0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "screen_left_down",          0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "screen_left_up",            0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "screen_right_down",         0, 4},
-		{"/CONFIG/PSPEMU/SETTINGS/",            "screen_right_up",           0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "browser_start_control",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "change_date",               0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "change_duration",           0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "content_start_control",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "email_start_control",       0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "passcode",                  1, 5},
-		{"/CONFIG/SECURITY/PARENTAL/",          "remaining_date",            0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "remaining_duration",        0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_duration_fri",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_duration_mon",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_duration_one",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_duration_sat",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_duration_sun",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_duration_thu",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_duration_tue",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_duration_wed",     0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "restrict_mode",             0, 4},
-		{"/CONFIG/SECURITY/PARENTAL/",          "store_start_control",       0, 4},
-		{"/CONFIG/SECURITY/SCREEN_LOCK/",       "input_lock_time",           0, 4},
-		{"/CONFIG/SECURITY/SCREEN_LOCK/",       "passcode",                  1, 32},
-		{"/CONFIG/SECURITY/SCREEN_LOCK/",       "times_left",                0, 4},
-		{"/CONFIG/SHELL/",                      "accel_timer_mode",          0, 4},
-		{"/CONFIG/SHELL/",                      "appdb_rebuild_flag",        0, 4},
-		{"/CONFIG/SHELL/",                      "bgm",                       0, 4},
-		{"/CONFIG/SHELL/",                      "edit_help",                 0, 4},
-		{"/CONFIG/SHELL/",                      "event_help",                0, 4},
-		{"/CONFIG/SHELL/",                      "home_help",                 0, 4},
-		{"/CONFIG/SHELL/",                      "livearea_help",             0, 4},
-		{"/CONFIG/SHELL/",                      "livearea_plus_help",        0, 4},
-		{"/CONFIG/SHELL/",                      "mic_mute",                  0, 4},
-		{"/CONFIG/SHELL/",                      "notification",              0, 4},
-		{"/CONFIG/SHELL/",                      "notify_msg",                0, 4},
-		{"/CONFIG/SHELL/",                      "notify_ps_button",          0, 4},
-		{"/CONFIG/SHELL/",                      "notify_sound",              0, 4},
-		{"/CONFIG/SHELL/",                      "playlog_clock",             0, 4},
-		{"/CONFIG/SHELL/",                      "shell_auto_create_folder",  0, 4},
-		{"/CONFIG/SHELL/",                      "test_crash",                0, 4},
-		{"/CONFIG/SHELL/",                      "touch_emulation",           0, 4},
-		{"/CONFIG/SHELL/",                      "touch_emulation_help",      0, 4},
-		{"/CONFIG/SHELL/",                      "trc_check_notify",          0, 4},
-		{"/CONFIG/SHELL/",                      "voice_ducking",             0, 4},
-		{"/CONFIG/SHELL/",                      "voice_priority",            0, 4},
-		{"/CONFIG/SOUND/",                      "avls",                      0, 4},
-		{"/CONFIG/SOUND/",                      "avls_timer",                0, 4},
-		{"/CONFIG/SOUND/",                      "main_volume",               0, 4},
-		{"/CONFIG/SOUND/",                      "master_volume",             0, 4},
-		{"/CONFIG/SOUND/",                      "sound_output",              0, 4},
-		{"/CONFIG/SOUND/",                      "speaker_mute",              0, 4},
-		{"/CONFIG/SPECIFIC/",                   "backup_key",                0, 4},
-		{"/CONFIG/SPECIFIC/",                   "contents_dl_url",           1, 128},
-		{"/CONFIG/SPECIFIC/",                   "idu_mode",                  0, 4},
-		{"/CONFIG/SPECIFIC/",                   "idu_ps4link",               0, 4},
-		{"/CONFIG/SPECIFIC/",                   "idu_video_latency",         0, 4},
-		{"/CONFIG/SYSTEM/",                     "button_assign",             0, 4},
-		{"/CONFIG/SYSTEM/",                     "controller_vibration",      0, 4},
-		{"/CONFIG/SYSTEM/",                     "debug_mode",                0, 4},
-		{"/CONFIG/SYSTEM/",                     "dualshock4_usb",            0, 4},
-		{"/CONFIG/SYSTEM/",                     "flight_mode",               0, 4},
-		{"/CONFIG/SYSTEM/",                     "hdmi_use_cec",              0, 4},
-		{"/CONFIG/SYSTEM/",                     "init_settings",             0, 4},
-		{"/CONFIG/SYSTEM/",                     "initialize",                0, 4},
-		{"/CONFIG/SYSTEM/",                     "key_pad",                   0, 4},
-		{"/CONFIG/SYSTEM/",                     "language",                  0, 4},
-		{"/CONFIG/SYSTEM/",                     "launch_check",              0, 4},
-		{"/CONFIG/SYSTEM/",                     "skip_patch_download",       0, 4},
-		{"/CONFIG/SYSTEM/",                     "username",                  1, 17},
-		{"/CONFIG/SYSTEM/CONSOLE_INFO/",        "inoperative_time",          0, 4},
-		{"/CONFIG/SYSTEM/UPDATE/",              "enable_host0",              0, 4},
-		{"/CONFIG/SYSTEM/UPDATE/",              "enable_media",              0, 4},
-		{"/CONFIG/SYSTEM/UPDATE/",              "enable_tool_pup_check",     0, 4},
-		{"/CONFIG/SYSTEM/UPDATE/",              "idu_auto_start",            0, 4},
-		{"/CONFIG/SYSTEM/UPDATE/",              "pup_list_flag",             0, 4},
-		{"/CONFIG/SYSTEM/UPDATE/",              "server_url",                1, 512},
-		{"/CONFIG/TEL/",                        "antenna_disp_type",         0, 4},
-		{"/CONFIG/TEL/",                        "apn_name",                  1, 101},
-		{"/CONFIG/TEL/",                        "apn_password",              1, 128},
-		{"/CONFIG/TEL/",                        "apn_user_id",               1, 128},
-		{"/CONFIG/TEL/",                        "billing_plan",              0, 4},
-		{"/CONFIG/TEL/",                        "dbg_log_bbmc",              0, 4},
-		{"/CONFIG/TEL/",                        "dbg_log_net",               0, 4},
-		{"/CONFIG/TEL/",                        "dbg_log_tel",               0, 4},
-		{"/CONFIG/TEL/",                        "enable_data_roaming",       0, 4},
-		{"/CONFIG/TEL/",                        "enable_wwan",               0, 4},
-		{"/CONFIG/TEL/",                        "forbidden_phone0",          0, 4},
-		{"/CONFIG/TEL/",                        "is_apn_init",               0, 4},
-		{"/CONFIG/TEL/",                        "is_com_exist",              0, 4},
-		{"/CONFIG/TEL/",                        "mcc",                       0, 4},
-		{"/CONFIG/TEL/",                        "mnc",                       0, 4},
-		{"/CONFIG/TEL/",                        "network_selection",         0, 4},
-		{"/CONFIG/TEL/",                        "operator_site",             1, 512},
-		{"/CONFIG/TEL/",                        "product_target_operator",   0, 4},
-		{"/CONFIG/TEL/",                        "rat",                       0, 4},
-		{"/CONFIG/TEL/",                        "show_operator_info",        0, 4},
-		{"/CONFIG/TEL/",                        "sim_unique_id",             1, 21},
-		{"/CONFIG/TEL/",                        "target_operator",           0, 4},
-		{"/CONFIG/TEL/",                        "usb_setting",               0, 4},
-		{"/CONFIG/TEL/",                        "use_debug_settings",        0, 4},
-		{"/CONFIG/THEME/",                      "current_theme",             1, 256},
-		{"/CONFIG/THEME/",                      "enable_store_link",         0, 4},
-		{"/CONFIG/THEME/",                      "wallpaper",                 0, 4},
-		{"/CONFIG/THEME/",                      "wallpaper_tex_h",           0, 4},
-		{"/CONFIG/THEME/",                      "wallpaper_tex_w",           0, 4},
-		{"/CONFIG/USB/",                        "usb_charge_enable",         0, 4},
-		{"/CONFIG/VIDEO/",                      "debug_videoplayer",         0, 4},
-		{"/CONFIG/VIDEOSERVICE/MARLINIPTV/",    "dirty_flag",                0, 4},
-		{"/CONFIG/VIDEOSERVICE/MARLINIPTV/01/", "device_key",                2, 1376},
-		{"/CONFIG/VIDEOSERVICE/MARLINIPTV/02/", "device_key",                2, 1376},
-		{"/CONFIG/VIDEOSERVICE/MARLINIPTV/03/", "device_key",                2, 1376},
-		{"/DEVENV/HOST/",                       "current_ip_address",        1, 16},
-		{"/DEVENV/HOST/",                       "devkitname",                1, 128},
-		{"/DEVENV/HOST/",                       "ev_serial",                 0, 4},
-		{"/DEVENV/HOST/",                       "host_internal",             0, 4},
-		{"/DEVENV/HOST/",                       "ui_serial",                 0, 4},
-		{"/DEVENV/TOOL/",                       "enable_sharedfb_timeout",   0, 4},
-		{"/DEVENV/TOOL/",                       "enable_shell_watch_dog",    0, 4},
-		{"/DEVENV/TOOL/",                       "error_countdown",           0, 4},
-		{"/DEVENV/TOOL/",                       "error_masquerade",          0, 4},
-		{"/DEVENV/TOOL/",                       "event_log",                 2, 1984},
-		{"/DEVENV/TOOL/",                       "game_uses_gxmdbg",          0, 4},
-		{"/DEVENV/TOOL/",                       "gpi_switch",                0, 4},
-		{"/DEVENV/TOOL/",                       "hdmi_audio_mode",           0, 4},
-		{"/DEVENV/TOOL/",                       "hdmi_color_range",          0, 4},
-		{"/DEVENV/TOOL/",                       "hdmi_video_mode",           0, 4},
-		{"/DEVENV/TOOL/",                       "machine_type",              0, 4},
-		{"/DEVENV/TOOL/",                       "prx_debug",                 0, 4},
-		{"/DEVENV/TOOL/",                       "region_masquerade",         0, 4},
-		{"/DEVENV/TOOL/",                       "slow_card_mode",            0, 4},
-		{"/DEVENV/TOOL/",                       "use_default_lib",           0, 4},
-		{"/DEVENV/TOOL/",                       "vsh_uses_gxmdbg",           0, 4},
-		{"/DEVENV/TOOL/",                       "webcore_plugin_host",       0, 4},
-		{"/REGISTRY/",                          "category_version",          0, 4},
-		{"/REGISTRY/",                          "check_qaf",                 0, 4},
-		{"/REGISTRY/",                          "region_no",                 0, 4},
-		{"/REGISTRY/",                          "serial_id",                 2, 32},
-		{"/REGISTRY/ERROR/",                    "err_enable",                0, 4},
-		{"/REGISTRY/ERROR/00/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/00/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/01/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/01/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/02/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/02/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/03/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/03/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/04/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/04/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/05/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/05/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/06/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/06/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/07/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/07/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/08/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/08/",                 "value",                     2, 96},
-		{"/REGISTRY/ERROR/09/",                 "info",                      2, 32},
-		{"/REGISTRY/ERROR/09/",                 "value",                     2, 96},
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifdef __vita__
+#include <psp2/io/fcntl.h>
+#endif
+
+#define REGISTRY_DB_MAX_SIZE  (4 * 1024 * 1024)
+#define REGISTRY_MAX_ID       65536
+#define REGISTRY_MAX_DEPTH    16
+#define REGISTRY_MAX_PATH_LEN 512
+
+static const uint8_t REGISTRY_DB_KEY[16] = {
+	0x89, 0xFA, 0x95, 0x48, 0xCB, 0x6D, 0x77, 0x9D,
+	0xA2, 0x25, 0x34, 0xFD, 0xA9, 0x35, 0x59, 0x6E
 };
 
-const int REGDATA_SIZE = sizeof(regData) / sizeof(regData[0]);
+int regDataSize = 0;
+RegistryKey *regData = NULL;
+
+typedef struct RegistryKeyList
+{
+	RegistryKey *items;
+	int count;
+	int capacity;
+} RegistryKeyList;
+
+static char *regStrdup(const char *s)
+{
+	size_t len = strlen(s);
+	char *copy = (char *)malloc(len + 1);
+	if (!copy)
+		return NULL;
+	memcpy(copy, s, len + 1);
+	return copy;
+}
+
+static void freeRegistryKeyList(RegistryKeyList *list)
+{
+	if (!list)
+		return;
+	for (int i = 0; i < list->count; i++)
+	{
+		free(list->items[i].keyPath);
+		free(list->items[i].keyName);
+	}
+	free(list->items);
+	list->items = NULL;
+	list->count = 0;
+	list->capacity = 0;
+}
+
+static int appendRegistryKey(RegistryKeyList *list, const char *path, const char *name, int type, int size)
+{
+	if (list->count >= list->capacity)
+	{
+		int newCap = (list->capacity == 0) ? 256 : list->capacity * 2;
+		RegistryKey *newItems = (RegistryKey *)realloc(list->items, sizeof(RegistryKey) * (size_t)newCap);
+		if (!newItems)
+			return -1;
+		list->items = newItems;
+		list->capacity = newCap;
+	}
+
+	char *pathCopy = regStrdup(path);
+	char *nameCopy = regStrdup(name);
+	if (!pathCopy || !nameCopy)
+	{
+		free(pathCopy);
+		free(nameCopy);
+		return -1;
+	}
+
+	list->items[list->count].keyPath = pathCopy;
+	list->items[list->count].keyName = nameCopy;
+	list->items[list->count].keyType = type;
+	list->items[list->count].keySize = size;
+	list->count++;
+	return 0;
+}
+
+static int parseNumberRange(const char *seg, int *loOut, int *hiOut, int *widthOut)
+{
+	const char *p = seg;
+	int lo = 0, hi = 0;
+	int d1 = 0, d2 = 0;
+
+	while (isdigit((unsigned char)*p))
+	{
+		lo = lo * 10 + (*p - '0');
+		p++;
+		d1++;
+		if (d1 > 4)
+			return 0;
+	}
+	if (d1 == 0 || *p != '-')
+		return 0;
+	p++;
+
+	while (isdigit((unsigned char)*p))
+	{
+		hi = hi * 10 + (*p - '0');
+		p++;
+		d2++;
+		if (d2 > 4)
+			return 0;
+	}
+	if (d2 == 0 || *p != '/' || p[1] != '\0')
+		return 0;
+	if (lo > hi || hi > 9999)
+		return 0;
+
+	*loOut = lo;
+	*hiOut = hi;
+	*widthOut = (d1 >= d2) ? d1 : d2;
+	return 1;
+}
+
+static int expandAndAddKeys(RegistryKeyList *list,
+                            const char **catSegments,
+                            int catCount,
+                            int idx,
+                            char *pathBuf,
+                            size_t pathLen,
+                            const char *keyName,
+                            int keyType,
+                            int keySize)
+{
+	if (idx == catCount)
+	{
+		pathBuf[pathLen] = '\0';
+		return appendRegistryKey(list, pathBuf, keyName, keyType, keySize);
+	}
+
+	const char *seg = catSegments[idx];
+	int lo = 0, hi = 0, width = 2;
+
+	if (parseNumberRange(seg, &lo, &hi, &width))
+	{
+		char numSeg[16];
+		for (int n = lo; n <= hi; n++)
+		{
+			int segLen = snprintf(numSeg, sizeof(numSeg), "%0*d/", width, n);
+			if (segLen <= 0 || pathLen + (size_t)segLen >= REGISTRY_MAX_PATH_LEN)
+				return -1;
+			memcpy(pathBuf + pathLen, numSeg, (size_t)segLen);
+			if (expandAndAddKeys(list, catSegments, catCount, idx + 1,
+			                     pathBuf, pathLen + (size_t)segLen,
+			                     keyName, keyType, keySize) < 0)
+				return -1;
+		}
+		return 0;
+	}
+
+	size_t segLen = strlen(seg);
+	int needsSlash = (segLen == 0 || seg[segLen - 1] != '/');
+	if (pathLen + segLen + (size_t)needsSlash >= REGISTRY_MAX_PATH_LEN)
+		return -1;
+
+	memcpy(pathBuf + pathLen, seg, segLen);
+	size_t newLen = pathLen + segLen;
+	if (needsSlash)
+		pathBuf[newLen++] = '/';
+
+	return expandAndAddKeys(list, catSegments, catCount, idx + 1,
+	                        pathBuf, newLen, keyName, keyType, keySize);
+}
+
+static int compareRegistryKeys(const void *a, const void *b)
+{
+	const RegistryKey *ka = (const RegistryKey *)a;
+	const RegistryKey *kb = (const RegistryKey *)b;
+	int cmp = strcmp(ka->keyPath, kb->keyPath);
+	if (cmp != 0)
+		return cmp;
+	return strcmp(ka->keyName, kb->keyName);
+}
+
+void freeRegistryData(void)
+{
+	if (regData)
+	{
+		for (int i = 0; i < regDataSize; i++)
+		{
+			free(regData[i].keyPath);
+			free(regData[i].keyName);
+		}
+		free(regData);
+		regData = NULL;
+	}
+	regDataSize = 0;
+}
+
+int parseRegistryDb(const uint8_t *data, size_t size)
+{
+	enum
+	{
+		SECTION_NONE = 0,
+		SECTION_BASE,
+		SECTION_REG_BAS,
+		SECTION_OTHER
+	};
+
+	freeRegistryData();
+
+	if (!data || size == 0)
+		return -1;
+
+	/* Leading comment lines starting with ';' are stored in plaintext */
+	size_t pos = 0;
+	while (pos < size && data[pos] == ';')
+	{
+		while (pos < size && data[pos] != '\n')
+			pos++;
+		if (pos < size && data[pos] == '\n')
+			pos++;
+	}
+
+	if (pos >= size)
+		return -1;
+
+	size_t encSize = size - pos;
+	char *dec = (char *)malloc(encSize + 1);
+	if (!dec)
+		return -1;
+
+	for (size_t i = 0; i < encSize; i++)
+		dec[i] = (char)(data[pos + i] ^ REGISTRY_DB_KEY[i & 0x0F]);
+	dec[encSize] = '\0';
+
+	char **baseNames = NULL;
+	int baseCap = 0;
+	RegistryKeyList keys = { NULL, 0, 0 };
+	int section = SECTION_NONE;
+	int ret = 0;
+
+	char *cursor = dec;
+	char *end = dec + encSize;
+
+	while (cursor < end)
+	{
+		char *line = cursor;
+		char *nl = (char *)memchr(cursor, '\n', (size_t)(end - cursor));
+		if (nl)
+		{
+			*nl = '\0';
+			cursor = nl + 1;
+		}
+		else
+		{
+			cursor = end;
+		}
+
+		/* Strip trailing CR and whitespace */
+		size_t len = strlen(line);
+		while (len > 0 && (line[len - 1] == '\r' || line[len - 1] == ' ' || line[len - 1] == '\t'))
+			line[--len] = '\0';
+
+		if (len == 0 || line[0] == ';')
+			continue;
+
+		if (line[0] == '[')
+		{
+			if (strcmp(line, "[BASE") == 0 || strcmp(line, "[BASE]") == 0)
+				section = SECTION_BASE;
+			else if (strcmp(line, "[REG-BAS") == 0 || strcmp(line, "[REG-BAS]") == 0)
+				section = SECTION_REG_BAS;
+			else
+				section = SECTION_OTHER;
+			continue;
+		}
+
+		if (section == SECTION_BASE)
+		{
+			char *eq = strchr(line, '=');
+			if (!eq)
+				continue;
+			*eq = '\0';
+
+			char *endptr = NULL;
+			long id = strtol(line, &endptr, 10);
+			if (endptr == line || *endptr != '\0' || id <= 0 || id >= REGISTRY_MAX_ID)
+				continue;
+
+			if ((int)id >= baseCap)
+			{
+				int newCap = (baseCap == 0) ? 1024 : baseCap;
+				while (newCap <= (int)id)
+					newCap *= 2;
+				char **newBase = (char **)realloc(baseNames, sizeof(char *) * (size_t)newCap);
+				if (!newBase)
+				{
+					ret = -1;
+					goto cleanup;
+				}
+				memset(newBase + baseCap, 0, sizeof(char *) * (size_t)(newCap - baseCap));
+				baseNames = newBase;
+				baseCap = newCap;
+			}
+			baseNames[id] = eq + 1;
+		}
+		else if (section == SECTION_REG_BAS)
+		{
+			char *eq = strchr(line, '=');
+			if (!eq)
+				continue;
+			*eq = '\0';
+
+			int ids[REGISTRY_MAX_DEPTH];
+			int depth = 0;
+			const char *p = line;
+			if (*p != '/')
+				continue;
+
+			int validPath = 1;
+			while (*p == '/')
+			{
+				p++;
+				if (depth >= REGISTRY_MAX_DEPTH || !isdigit((unsigned char)*p))
+				{
+					validPath = 0;
+					break;
+				}
+				char *endptr = NULL;
+				long id = strtol(p, &endptr, 10);
+				if (endptr == p || id <= 0 || id >= baseCap || !baseNames[id])
+				{
+					validPath = 0;
+					break;
+				}
+				ids[depth++] = (int)id;
+				p = endptr;
+			}
+			if (!validPath || *p != '\0' || depth < 1)
+				continue;
+
+			const char *val = eq + 1;
+			char *endptr = NULL;
+			long keyType = strtol(val, &endptr, 10);
+			if (endptr == val || *endptr != ':' || keyType < 0 || keyType > 2)
+				continue;
+
+			val = endptr + 1;
+			long keySize = strtol(val, &endptr, 10);
+			if (endptr == val || (*endptr != ':' && *endptr != '\0') || keySize < 0)
+				continue;
+
+			const char *catSegments[REGISTRY_MAX_DEPTH];
+			int catCount = depth - 1;
+			for (int i = 0; i < catCount; i++)
+				catSegments[i] = baseNames[ids[i]];
+			const char *keyName = baseNames[ids[depth - 1]];
+
+			char pathBuf[REGISTRY_MAX_PATH_LEN];
+			pathBuf[0] = '/';
+			if (expandAndAddKeys(&keys, catSegments, catCount, 0,
+			                     pathBuf, 1, keyName, (int)keyType, (int)keySize) < 0)
+			{
+				ret = -1;
+				goto cleanup;
+			}
+		}
+	}
+
+	if (keys.count == 0)
+	{
+		ret = -1;
+		goto cleanup;
+	}
+
+	qsort(keys.items, (size_t)keys.count, sizeof(RegistryKey), compareRegistryKeys);
+
+	regData = keys.items;
+	regDataSize = keys.count;
+	keys.items = NULL;
+	keys.count = 0;
+	keys.capacity = 0;
+
+cleanup:
+	freeRegistryKeyList(&keys);
+	free(baseNames);
+	free(dec);
+	return ret;
+}
+
+#ifdef __vita__
+
+int loadRegistryDataFromFile(const char *path)
+{
+	SceUID fd = sceIoOpen(path, SCE_O_RDONLY, 0);
+	if (fd < 0)
+		return fd;
+
+	size_t capacity = 65536;
+	SceOff fileSize = sceIoLseek(fd, 0, SCE_SEEK_END);
+	if (fileSize > 0 && fileSize <= REGISTRY_DB_MAX_SIZE)
+	{
+		capacity = (size_t)fileSize + 1;
+		if (capacity > REGISTRY_DB_MAX_SIZE)
+			capacity = REGISTRY_DB_MAX_SIZE;
+		if (sceIoLseek(fd, 0, SCE_SEEK_SET) < 0)
+		{
+			sceIoClose(fd);
+			return -1;
+		}
+	}
+	else if (fileSize > REGISTRY_DB_MAX_SIZE)
+	{
+		sceIoClose(fd);
+		return -1;
+	}
+	else
+	{
+		sceIoLseek(fd, 0, SCE_SEEK_SET);
+	}
+
+	uint8_t *buf = (uint8_t *)malloc(capacity);
+	if (!buf)
+	{
+		sceIoClose(fd);
+		return -1;
+	}
+
+	size_t totalRead = 0;
+	for (;;)
+	{
+		if (totalRead == capacity)
+		{
+			if (capacity >= REGISTRY_DB_MAX_SIZE)
+			{
+				free(buf);
+				sceIoClose(fd);
+				return -1;
+			}
+			size_t newCap = capacity * 2;
+			if (newCap > REGISTRY_DB_MAX_SIZE)
+				newCap = REGISTRY_DB_MAX_SIZE;
+			uint8_t *newBuf = (uint8_t *)realloc(buf, newCap);
+			if (!newBuf)
+			{
+				free(buf);
+				sceIoClose(fd);
+				return -1;
+			}
+			buf = newBuf;
+			capacity = newCap;
+		}
+
+		SceSSize n = sceIoRead(fd, buf + totalRead, capacity - totalRead);
+		if (n < 0)
+		{
+			free(buf);
+			sceIoClose(fd);
+			return (int)n;
+		}
+		if (n == 0)
+			break;
+		totalRead += (size_t)n;
+	}
+
+	sceIoClose(fd);
+
+	int ret = parseRegistryDb(buf, totalRead);
+	free(buf);
+	return ret;
+}
+
+#else
+
+int loadRegistryDataFromFile(const char *path)
+{
+	FILE *fp = fopen(path, "rb");
+	if (!fp)
+		return -1;
+
+	size_t capacity = 65536;
+	uint8_t *buf = (uint8_t *)malloc(capacity);
+	if (!buf)
+	{
+		fclose(fp);
+		return -1;
+	}
+
+	size_t totalRead = 0;
+	for (;;)
+	{
+		if (totalRead == capacity)
+		{
+			if (capacity >= REGISTRY_DB_MAX_SIZE)
+			{
+				free(buf);
+				fclose(fp);
+				return -1;
+			}
+			size_t newCap = capacity * 2;
+			if (newCap > REGISTRY_DB_MAX_SIZE)
+				newCap = REGISTRY_DB_MAX_SIZE;
+			uint8_t *newBuf = (uint8_t *)realloc(buf, newCap);
+			if (!newBuf)
+			{
+				free(buf);
+				fclose(fp);
+				return -1;
+			}
+			buf = newBuf;
+			capacity = newCap;
+		}
+
+		size_t n = fread(buf + totalRead, 1, capacity - totalRead, fp);
+		if (n == 0)
+		{
+			if (ferror(fp))
+			{
+				free(buf);
+				fclose(fp);
+				return -1;
+			}
+			break;
+		}
+		totalRead += n;
+	}
+
+	fclose(fp);
+
+	int ret = parseRegistryDb(buf, totalRead);
+	free(buf);
+	return ret;
+}
+
+#endif
+
+int loadRegistryData(void)
+{
+	return loadRegistryDataFromFile(REGISTRY_DB_PATH);
+}
