@@ -18,12 +18,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
       - name: Build VPK
-        run: make
+        run: cmake --build build -j
 
       - name: Upload VPK artifact
         uses: actions/upload-artifact@v4
         with:
           name: RegistryEditor
-          path: RegistryEditor.vpk
+          path: build/RegistryEditor.vpk
           if-no-files-found: error
